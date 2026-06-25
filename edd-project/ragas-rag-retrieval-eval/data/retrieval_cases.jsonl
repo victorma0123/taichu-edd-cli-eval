@@ -1,0 +1,4 @@
+{"case_id":"case-001","user_input":"What is the refund policy for annual subscriptions?","retrieved_context_ids":["billing-refund-annual","billing-proration","security-sso"],"reference_context_ids":["billing-refund-annual","billing-proration"]}
+{"case_id":"case-002","user_input":"How do I enable SSO for my workspace?","retrieved_context_ids":["security-sso","admin-roles","billing-refund-annual"],"reference_context_ids":["security-sso"]}
+{"case_id":"case-003","user_input":"Where can I find API rate limits?","retrieved_context_ids":["api-auth","api-rate-limits","api-pagination"],"reference_context_ids":["api-rate-limits"]}
+

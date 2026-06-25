@@ -1,0 +1,27 @@
+{
+  "overall_pass": true,
+  "semantic_score": 1.0,
+  "tool_path_sufficient": true,
+  "valid_alternative_path": false,
+  "root_cause_type": "pass",
+  "root_cause_summary": "代理正确调用了预期工具并成功设置了停用时间，语义和工具路径均完全符合要求。",
+  "evidence": [
+    "用户请求设置22:30到7:00的停用时间，代理成功调用了addScreenUseSuspensionPeriod工具。",
+    "工具执行成功，且最终回复准确确认了设置的时间段和停用模式的效果。",
+    "虽然延迟指标未达阈值导致整体passed为0，但语义任务完成度和工具准确性均为满分。"
+  ],
+  "required_missing_tools": [],
+  "optional_missing_tools": [],
+  "unexpected_tools": [],
+  "actionable_fix": "无需修复，任务已完美完成。若需优化工程指标，可考虑降低系统提示词长度或优化模型推理速度以减少延迟。",
+  "confidence": 1.0,
+  "status": "ok",
+  "cached": false,
+  "model": "qwen3.7-plus",
+  "request_meta": {
+    "model": "qwen3.7-plus",
+    "payload_chars": 5044,
+    "payload_bytes": 5166
+  },
+  "cached_at": 1782289054
+}

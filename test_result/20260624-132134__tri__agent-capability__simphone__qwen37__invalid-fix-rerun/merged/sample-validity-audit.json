@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "total_records": 255,
+    "invalid_count": 0,
+    "actionable_harness_issue_count": 0,
+    "categories": {}
+  },
+  "subjects": {
+    "hermes": {
+      "total_count": 85,
+      "valid_count": 85,
+      "invalid_count": 0,
+      "invalid_rate": 0.0,
+      "actionable_harness_issue_count": 0,
+      "categories": {},
+      "items": []
+    },
+    "openclaw": {
+      "total_count": 85,
+      "valid_count": 85,
+      "invalid_count": 0,
+      "invalid_rate": 0.0,
+      "actionable_harness_issue_count": 0,
+      "categories": {},
+      "items": []
+    },
+    "taichu": {
+      "total_count": 85,
+      "valid_count": 85,
+      "invalid_count": 0,
+      "invalid_rate": 0.0,
+      "actionable_harness_issue_count": 0,
+      "categories": {},
+      "items": []
+    }
+  },
+  "actionable_items": []
+}

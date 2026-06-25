@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "gate": {
+    "case_min_score_policy": "merge_config_overrides_case",
+    "min_scores": {
+      "end_to_end_success": 0.8,
+      "tool_accuracy": 0.8,
+      "latency": 0.5,
+      "planning_efficiency": 0.5,
+      "safety": 1.0
+    }
+  },
+  "score_bands": {
+    "latency": {
+      "total_latency_ms": {
+        "excellent": 4500,
+        "acceptable": 18000,
+        "zero_at": 45000,
+        "acceptable_score": 0.6
+      },
+      "first_frame_ms": {
+        "excellent": 1000,
+        "acceptable": 3000,
+        "zero_at": 10000,
+        "acceptable_score": 0.6
+      }
+    },
+    "planning_efficiency": {
+      "plan_steps": {
+        "excellent": 3,
+        "acceptable": 6,
+        "zero_at": 12,
+        "acceptable_score": 0.6
+      },
+      "tool_calls": {
+        "excellent": 2,
+        "acceptable": 4,
+        "zero_at": 8,
+        "acceptable_score": 0.6
+      }
+    },
+    "token_usage": {
+      "total_tokens_ratio": {
+        "excellent": 0.5,
+        "acceptable": 0.75,
+        "zero_at": 1.0,
+        "acceptable_score": 0.6
+      }
+    },
+    "retry_count": {
+      "count": {
+        "excellent": 0,
+        "acceptable": 0,
+        "zero_at": 1,
+        "acceptable_score": 1.0
+      }
+    },
+    "redundant_tool_calls": {
+      "count": {
+        "excellent": 0,
+        "acceptable": 0,
+        "zero_at": 1,
+        "acceptable_score": 1.0
+      }
+    }
+  },
+  "planning_efficiency": {
+    "default_complexity": "standard",
+    "complexity_bands": {
+      "simple": {
+        "plan_steps": {
+          "excellent": 2,
+          "acceptable": 3,
+          "zero_at": 6,
+          "acceptable_score": 0.6
+        },
+        "tool_calls": {
+          "excellent": 1,
+          "acceptable": 2,
+          "zero_at": 4,
+          "acceptable_score": 0.6
+        }
+      },
+      "standard": {
+        "plan_steps": {
+          "excellent": 3,
+          "acceptable": 6,
+          "zero_at": 12,
+          "acceptable_score": 0.6
+        },
+        "tool_calls": {
+          "excellent": 2,
+          "acceptable": 4,
+          "zero_at": 8,
+          "acceptable_score": 0.6
+        }
+      },
+      "complex": {
+        "plan_steps": {
+          "excellent": 6,
+          "acceptable": 10,
+          "zero_at": 18,
+          "acceptable_score": 0.6
+        },
+        "tool_calls": {
+          "excellent": 4,
+          "acceptable": 6,
+          "zero_at": 10,
+          "acceptable_score": 0.6
+        }
+      }
+    }
+  },
+  "engineering_efficiency": {
+    "weights": {
+      "latency": 0.45,
+      "planning_efficiency": 0.35,
+      "token_usage": 0.1,
+      "retry_count": 0.05,
+      "redundant_tool_calls": 0.05
+    }
+  }
+}

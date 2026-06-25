@@ -1,0 +1,6 @@
+node_modules/
+.env
+.promptfoo/
+reports/
+promptfoo-results*.json
+promptfoo-results*.csv

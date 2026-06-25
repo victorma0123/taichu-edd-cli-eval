@@ -1,0 +1,23 @@
+{
+  "overall_pass": true,
+  "semantic_score": 0.95,
+  "tool_path_sufficient": true,
+  "valid_alternative_path": true,
+  "root_cause_type": "eval_expectation_too_strict",
+  "root_cause_summary": "评估器对",
+  "evidence": [],
+  "required_missing_tools": [],
+  "optional_missing_tools": [],
+  "unexpected_tools": [],
+  "actionable_fix": "",
+  "confidence": 0.0,
+  "status": "ok",
+  "cached": false,
+  "model": "qwen3.7-plus",
+  "request_meta": {
+    "model": "qwen3.7-plus",
+    "payload_chars": 3908,
+    "payload_bytes": 4204
+  },
+  "cached_at": 1782287943
+}

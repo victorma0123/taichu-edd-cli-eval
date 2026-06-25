@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "name": "openai-compatible",
+      "api_key": "replace-me",
+      "base_url": "https://api.example.com/v1",
+      "models": ["replace-model"]
+    }
+  ],
+  "default_provider": "openai-compatible",
+  "default_model": "replace-model",
+  "default_thinking": "off"
+}

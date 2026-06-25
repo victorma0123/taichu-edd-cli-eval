@@ -1,0 +1,4 @@
+﻿cwd=D:\code\edd-project\taichu-langfuse-eval
+command=python scripts\run-agent-prompt-benchmark.py --subject hermes --prompt-id zh-skill-skill-test-phone-generate-evals --project-root D:\code\edd-project\taichu-langfuse-eval --prompts datasets\shared_agent_prompts.jsonl --timeout-seconds 12 --taichu-device-profile simulated_phone --hermes-repo D:\code\frames\hermes-agent --model-config D:\code\edd-project\taichu-auto-edd\runs\edd-phone-skill-policy-20260622\service-config-win\.taichu.json
+exit_code=0
+

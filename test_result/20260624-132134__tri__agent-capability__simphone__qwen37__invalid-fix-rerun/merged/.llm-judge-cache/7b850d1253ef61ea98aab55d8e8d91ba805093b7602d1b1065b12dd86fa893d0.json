@@ -1,0 +1,23 @@
+{
+  "overall_pass": true,
+  "semantic_score": 0.95,
+  "tool_path_sufficient": true,
+  "valid_alternative_path": true,
+  "root_cause_type": "eval_expectation_too_strict",
+  "root_cause_summary": "评估标准过于严格，要求必须出现",
+  "evidence": [],
+  "required_missing_tools": [],
+  "optional_missing_tools": [],
+  "unexpected_tools": [],
+  "actionable_fix": "",
+  "confidence": 0.0,
+  "status": "ok",
+  "cached": false,
+  "model": "qwen3.7-plus",
+  "request_meta": {
+    "model": "qwen3.7-plus",
+    "payload_chars": 4438,
+    "payload_bytes": 5222
+  },
+  "cached_at": 1782288123
+}

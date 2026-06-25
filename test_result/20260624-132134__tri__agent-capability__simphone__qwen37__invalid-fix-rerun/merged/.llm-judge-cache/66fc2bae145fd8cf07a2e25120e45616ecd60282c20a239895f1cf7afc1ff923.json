@@ -1,0 +1,27 @@
+{
+  "overall_pass": true,
+  "semantic_score": 1.0,
+  "tool_path_sufficient": true,
+  "valid_alternative_path": false,
+  "root_cause_type": "pass",
+  "root_cause_summary": "代理正确调用了deleteCloneApp工具并成功删除了微信的第一个应用分身，回复准确且完全符合用户意图。",
+  "evidence": [
+    "代理成功调用了预期的deleteCloneApp工具，且执行成功。",
+    "最终回复明确表示已成功删除微信的第1个应用分身，并提供了详细的操作结果，符合用户意图。",
+    "没有调用任何禁止的工具，工具路径与预期完全一致。"
+  ],
+  "required_missing_tools": [],
+  "optional_missing_tools": [],
+  "unexpected_tools": [],
+  "actionable_fix": "无需修复，任务已完美完成。",
+  "confidence": 1.0,
+  "status": "ok",
+  "cached": false,
+  "model": "qwen3.7-plus",
+  "request_meta": {
+    "model": "qwen3.7-plus",
+    "payload_chars": 5010,
+    "payload_bytes": 5188
+  },
+  "cached_at": 1782288193
+}

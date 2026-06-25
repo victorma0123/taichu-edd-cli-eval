@@ -1,0 +1,3 @@
+cwd=D:\code\edd-project\taichu-langfuse-eval
+command=python scripts\run-agent-prompt-benchmark.py --subject hermes --prompt-id zh-skill-celi-navigation-multi-stop --project-root D:\code\edd-project\taichu-langfuse-eval --prompts datasets\shared_agent_prompts.jsonl --timeout-seconds 45 --hermes-repo D:\code\frames\hermes-agent --model-config D:\code\edd-project\taichu-auto-edd\runs\edd-phone-skill-policy-20260622\service-config-win\.taichu.json --taichu-device-profile simulated_phone
+exit_code=0

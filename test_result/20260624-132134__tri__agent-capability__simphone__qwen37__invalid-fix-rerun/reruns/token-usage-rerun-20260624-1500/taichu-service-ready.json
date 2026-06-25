@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "service_ready": true,
+  "prompt_smoke_ok": null,
+  "failure_type": "",
+  "base_url": "http://127.0.0.1:3000/v1/agent",
+  "run_dir": "D:\\code\\edd-project\\taichu-auto-edd\\runs\\edd-phone-skill-policy-20260622",
+  "python_executable": "C:\\Users\\40196\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "module_path": "D:\\code\\edd-project\\taichu-auto-edd\\src\\taichu_auto_edd\\taichu_service.py",
+  "wsl_exe": "C:\\Windows\\System32\\wsl.exe",
+  "taichu_device_profile": "simulated_phone",
+  "steps": [
+    {
+      "name": "health_before_start",
+      "ok": true,
+      "checks": [
+        {
+          "url": "http://127.0.0.1:3000/v1/agent/health",
+          "status": 200,
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "name": "health_after_start",
+      "ok": true,
+      "checks": [
+        {
+          "url": "http://127.0.0.1:3000/v1/agent/health",
+          "status": 200,
+          "ok": true,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "name": "mint_eval_jwt",
+      "ok": true,
+      "source": "secret.yaml",
+      "config_dir": "D:\\code\\edd-project\\taichu-auto-edd\\runs\\edd-phone-skill-policy-20260622\\service-config-win",
+      "token_redacted": true
+    },
+    {
+      "name": "check_a_system_token",
+      "ok": true,
+      "source": "secret.yaml",
+      "config_dir": "D:\\code\\edd-project\\taichu-auto-edd\\runs\\edd-phone-skill-policy-20260622\\service-config-win",
+      "token_redacted": true
+    },
+    {
+      "name": "ensure_runtime_skills",
+      "ok": true,
+      "failure_type": "",
+      "source_root": "D:\\code\\frames\\TaiChu\\skills\\system",
+      "target_root": "D:\\code\\edd-project\\taichu-auto-edd\\runs\\edd-phone-skill-policy-20260622\\workspaces\\eval-user\\agent_instances\\sys_celia_main\\meta_data\\skills",
+      "skill_count": 16,
+      "copied_files": 0,
+      "copied_skills": [],
+      "skills": [
+        "app-management",
+        "audio-media",
+        "camera-photo",
+        "celi-navigation",
+        "communication",
+        "device-utilities",
+        "network-connectivity",
+        "network-connectivity-new",
+        "power-battery",
+        "privacy-security",
+        "screen-display",
+        "screen-time-management",
+        "skill-test-phone",
+        "system-settings",
+        "time-management",
+        "xiaoyi-task"
+      ]
+    },
+    {
+      "name": "create_agent_smoke",
+      "ok": true,
+      "status": 200,
+      "agent_id_present": true,
+      "error": "",
+      "duration_ms": 4180,
+      "body_keys": [
+        "agentId",
+        "modelFallbackMessage",
+        "sessionId"
+      ]
+    }
+  ],
+  "duration_ms": 4265
+}

@@ -1,0 +1,24 @@
+﻿[
+    {
+        "Subject":  "taichu",
+        "ExitCode":  0,
+        "Stdout":  "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\reruns\\token-usage-rerun-20260624-1500\\full\\taichu\\runner.stdout.log",
+        "Stderr":  "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\reruns\\token-usage-rerun-20260624-1500\\full\\taichu\\runner.stderr.log",
+        "Results":  "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\reruns\\token-usage-rerun-20260624-1500\\full\\taichu\\outputs\\eval-results.jsonl",
+        "PSComputerName":  "localhost",
+        "RunspaceId":  "1ad81c60-9b2f-4fd0-814f-03d4d4858d16",
+        "PSShowComputerName":  false,
+        "PSSourceJobInstanceId":  "676f9d36-ee2a-4709-9572-36a7881009b6"
+    },
+    {
+        "Subject":  "hermes",
+        "ExitCode":  0,
+        "Stdout":  "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\reruns\\token-usage-rerun-20260624-1500\\full\\hermes\\runner.stdout.log",
+        "Stderr":  "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\reruns\\token-usage-rerun-20260624-1500\\full\\hermes\\runner.stderr.log",
+        "Results":  "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\reruns\\token-usage-rerun-20260624-1500\\full\\hermes\\outputs\\eval-results.jsonl",
+        "PSComputerName":  "localhost",
+        "RunspaceId":  "809b3e06-5fa3-4b07-ac17-e1bb6466b93d",
+        "PSShowComputerName":  false,
+        "PSSourceJobInstanceId":  "9a940239-7bb5-4f13-b4df-b18a8569a891"
+    }
+]

@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "name": "ali-bailian-openai",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "api_key": "sk-a38c838e7bea4494b0baefdfb27cb85e",
+      "models": ["qwen3.7-plus"]
+    }
+  ],
+  "default_provider": "ali-bailian-openai",
+  "default_model": "qwen3.7-plus",
+  "default_thinking": "off"
+}

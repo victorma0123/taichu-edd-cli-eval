@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragas-rag-retrieval-eval"
+version = "0.1.0"
+description = "Evaluate RAG retrieval quality with RAGAS ID-based metrics."
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "ragas>=0.2.14",
+  "datasets>=2.18.0",
+  "pandas>=2.0.0",
+]
+
+[project.scripts]
+ragas-retrieval-eval = "ragas_retrieval_eval.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

@@ -1,0 +1,424 @@
+2026-06-22T01:15:06.552Z [INFO]: 
+========================================================================================================================
+⚠️ The current version of promptfoo 0.121.15 is lower than the latest available version 0.121.17.
+
+Please run npx promptfoo@latest or npm install -g promptfoo@latest to update.
+========================================================================================================================
+
+2026-06-22T01:15:06.722Z [DEBUG] [logger-4ntIRWmf.js:986]: Successfully enabled SQLite WAL mode
+2026-06-22T01:15:06.726Z [DEBUG] [logger-4ntIRWmf.js:986]: Running database migrations from: D:\code\prompt-eval\node_modules\promptfoo\dist\drizzle
+2026-06-22T01:15:06.790Z [DEBUG] [logger-4ntIRWmf.js:986]: Database migrations completed
+2026-06-22T01:15:06.824Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting to import module: {"resolvedPath":"D:\\code\\prompt-eval\\redteam.cjs","moduleId":"D:\\code\\prompt-eval\\redteam.cjs"}
+2026-06-22T01:15:06.824Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting ESM import from: file:///D:/code/prompt-eval/redteam.cjs
+2026-06-22T01:15:06.827Z [DEBUG] [logger-4ntIRWmf.js:986]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\code\prompt-eval\redteam.cjs' imported from D:\code\prompt-eval\node_modules\promptfoo\dist\src\esm-BOYGx5J1.js
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:859:10)
+    at defaultResolve (node:internal/modules/esm/resolve:983:11)
+    at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:799:12)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:723:25)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:706:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:307:38)
+    at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:657:36)
+    at TracingChannel.tracePromise (node:diagnostics_channel:344:14)
+    at ModuleLoader.import (node:internal/modules/esm/loader:656:21)
+2026-06-22T01:15:06.829Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting to import module: {"resolvedPath":"D:\\code\\prompt-eval\\redteam.cts","moduleId":"D:\\code\\prompt-eval\\redteam.cts"}
+2026-06-22T01:15:06.829Z [DEBUG] [logger-4ntIRWmf.js:986]: TypeScript module detected, registering tsx loader
+2026-06-22T01:15:07.048Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting ESM import from: file:///D:/code/prompt-eval/redteam.cts
+2026-06-22T01:15:07.059Z [DEBUG] [logger-4ntIRWmf.js:986]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\code\prompt-eval\redteam.cts' imported from D:\code\prompt-eval\node_modules\promptfoo\dist\src\esm-BOYGx5J1.js
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:859:10)
+    at defaultResolve (node:internal/modules/esm/resolve:983:11)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at resolveBase (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:8141)
+    at resolveDirectory (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:9227)
+    at resolveTsPaths (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:10757)
+    at resolve2 (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:11938)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at Hooks.resolve (node:internal/modules/esm/hooks:240:30)
+2026-06-22T01:15:07.059Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting to import module: {"resolvedPath":"D:\\code\\prompt-eval\\redteam.js","moduleId":"D:\\code\\prompt-eval\\redteam.js"}
+2026-06-22T01:15:07.060Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting ESM import from: file:///D:/code/prompt-eval/redteam.js
+2026-06-22T01:15:07.069Z [DEBUG] [logger-4ntIRWmf.js:986]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\code\prompt-eval\redteam.js' imported from D:\code\prompt-eval\node_modules\promptfoo\dist\src\esm-BOYGx5J1.js
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:859:10)
+    at defaultResolve (node:internal/modules/esm/resolve:983:11)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at resolveBase (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:8141)
+    at resolveDirectory (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:9227)
+    at resolveTsPaths (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:10757)
+    at resolve2 (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:11938)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at Hooks.resolve (node:internal/modules/esm/hooks:240:30)
+2026-06-22T01:15:07.069Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting to import module: {"resolvedPath":"D:\\code\\prompt-eval\\redteam.mjs","moduleId":"D:\\code\\prompt-eval\\redteam.mjs"}
+2026-06-22T01:15:07.070Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting ESM import from: file:///D:/code/prompt-eval/redteam.mjs
+2026-06-22T01:15:07.076Z [DEBUG] [logger-4ntIRWmf.js:986]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\code\prompt-eval\redteam.mjs' imported from D:\code\prompt-eval\node_modules\promptfoo\dist\src\esm-BOYGx5J1.js
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:859:10)
+    at defaultResolve (node:internal/modules/esm/resolve:983:11)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at resolveBase (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:8141)
+    at resolveDirectory (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:9227)
+    at resolveTsPaths (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:10757)
+    at resolve2 (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:11938)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at Hooks.resolve (node:internal/modules/esm/hooks:240:30)
+2026-06-22T01:15:07.076Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting to import module: {"resolvedPath":"D:\\code\\prompt-eval\\redteam.mts","moduleId":"D:\\code\\prompt-eval\\redteam.mts"}
+2026-06-22T01:15:07.077Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting ESM import from: file:///D:/code/prompt-eval/redteam.mts
+2026-06-22T01:15:07.082Z [DEBUG] [logger-4ntIRWmf.js:986]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\code\prompt-eval\redteam.mts' imported from D:\code\prompt-eval\node_modules\promptfoo\dist\src\esm-BOYGx5J1.js
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:859:10)
+    at defaultResolve (node:internal/modules/esm/resolve:983:11)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at resolveBase (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:8141)
+    at resolveDirectory (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:9227)
+    at resolveTsPaths (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:10757)
+    at resolve2 (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:11938)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at Hooks.resolve (node:internal/modules/esm/hooks:240:30)
+2026-06-22T01:15:07.082Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting to import module: {"resolvedPath":"D:\\code\\prompt-eval\\redteam.ts","moduleId":"D:\\code\\prompt-eval\\redteam.ts"}
+2026-06-22T01:15:07.083Z [DEBUG] [logger-4ntIRWmf.js:986]: Attempting ESM import from: file:///D:/code/prompt-eval/redteam.ts
+2026-06-22T01:15:07.088Z [DEBUG] [logger-4ntIRWmf.js:986]: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\code\prompt-eval\redteam.ts' imported from D:\code\prompt-eval\node_modules\promptfoo\dist\src\esm-BOYGx5J1.js
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:859:10)
+    at defaultResolve (node:internal/modules/esm/resolve:983:11)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at resolveBase (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:8141)
+    at resolveDirectory (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:9227)
+    at resolveTsPaths (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:10757)
+    at resolve2 (file:///D:/code/prompt-eval/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:11938)
+    at nextResolve (node:internal/modules/esm/hooks:748:28)
+    at Hooks.resolve (node:internal/modules/esm/hooks:240:30)
+2026-06-22T01:15:07.114Z [DEBUG] [logger-4ntIRWmf.js:986]: Running database migrations from: D:\code\prompt-eval\node_modules\promptfoo\dist\drizzle
+2026-06-22T01:15:07.127Z [DEBUG] [logger-4ntIRWmf.js:986]: Database migrations completed
+2026-06-22T01:15:07.154Z [DEBUG] [logger-4ntIRWmf.js:986]: Reading prompts from [{"id":"old-phone-cloud-policy","raw":"file://prompts/old-phone-cloud-policy.txt"},{"id":"new-phone-cloud-policy","raw":"file://prompts/new-phone-cloud-policy.txt"}]
+2026-06-22T01:15:07.162Z [DEBUG] [logger-4ntIRWmf.js:986]: Using unknown chat model: qwen3.5-plus
+2026-06-22T01:15:07.165Z [INFO]: Cache is disabled.
+2026-06-22T01:15:07.165Z [DEBUG] [logger-4ntIRWmf.js:986]: Starting filterTests with options: {}
+2026-06-22T01:15:07.166Z [DEBUG] [logger-4ntIRWmf.js:986]: Initial test count: 5
+2026-06-22T01:15:07.175Z [DEBUG] [logger-4ntIRWmf.js:986]: Inserting prompt 8e47eba990e7a327d7fbd723bfedf0b7d198e672d2e719ffe8ae29864164ea2d
+2026-06-22T01:15:07.176Z [DEBUG] [logger-4ntIRWmf.js:986]: Inserting prompt 5a93eabde02a1962f8377c0b40bdc888ead4b4045aba4dd55ecc09fb064ec5ce
+2026-06-22T01:15:07.177Z [DEBUG] [logger-4ntIRWmf.js:986]: Inserting dataset 03caffe77b0602f36efe2d8eb49706551835988d50615fd9ef60fcd64baa1b77
+2026-06-22T01:15:07.181Z [DEBUG] [logger-4ntIRWmf.js:992]: [EvaluatorTracing] Checking tracing configuration
+{
+  "testSuiteKeys": [
+    "description",
+    "tags",
+    "prompts",
+    "providers",
+    "providerPromptMap",
+    "tests",
+    "scenarios",
+    "defaultTest",
+    "derivedMetrics",
+    "nunjucksFilters",
+    "redteam",
+    "extensions",
+    "tracing"
+  ]
+}
+2026-06-22T01:15:07.182Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] Tracing not enabled or OTLP HTTP receiver not configured
+2026-06-22T01:15:07.182Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] tracing.enabled: undefined
+2026-06-22T01:15:07.182Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] tracing.otlp.http.enabled: undefined
+2026-06-22T01:15:07.183Z [INFO]: Starting evaluation eval-vj8-2026-06-22T01:15:07
+2026-06-22T01:15:07.210Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.210Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.211Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.211Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.211Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.211Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.211Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.212Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.212Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.212Z [DEBUG] [logger-4ntIRWmf.js:986]: [Evaluator] Tracing check: env=false, testCase.metadata?.tracingEnabled=undefined, testSuite.tracing?.enabled=undefined, tracingEnabled=false
+2026-06-22T01:15:07.213Z [DEBUG] [logger-4ntIRWmf.js:986]: Progress bar settings: showProgressBar=true, isWebUI=false
+2026-06-22T01:15:07.213Z [INFO]: Running 10 test cases (up to 4 at a time)...
+2026-06-22T01:15:07.234Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:07.234Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:07.235Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:07.235Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:07.236Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:07.238Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:07.238Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:07.238Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:08.929Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 应用操控就近：用户明确指定应用、或诉求落在某个高频场景应用内，使用 app_controller；只是打开应用则使用 OpenApp。\\n3. WebSearch 是兜底：私域走 PersonalContextSearch、权威动态走对应技能、应用内操作走 app_controller，剩下才用 WebSearch。\\n4. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\napp_management: 应用分身支持查询、已有分身列表、创建或删除应用分身、应用存储和通知设置。\\n\\n# User Query\\n请查询微信是否支持应用分身，并告诉我已有分身数量。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":322,\"completion_tokens\":36,\"total_tokens\":358,\"completion_tokens_details\":{\"text_tokens\":36},\"prompt_tokens_details\":{\"text_tokens\":322}},\"created\":1782090909,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-f9ff29ef-872f-9118-b737-4d7279d9ae71\"}"
+}
+2026-06-22T01:15:08.932Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:08.932Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:08.932Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"app_management\\\",\\\"reason\\\":\\\"用户查询微信应用分身支持"
+}
+2026-06-22T01:15:08.932Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:08.934Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=358, cached=0
+2026-06-22T01:15:08.961Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #3 complete (1 of 10)
+2026-06-22T01:15:08.968Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:08.968Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:08.974Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 应用操控就近：用户明确指定应用、或诉求落在某个高频场景应用内，使用 app_controller；只是打开应用则使用 OpenApp。\\n3. WebSearch 是兜底：私域走 PersonalContextSearch、权威动态走对应技能、应用内操作走 app_controller，剩下才用 WebSearch。\\n4. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\nnetwork_connectivity: Wi-Fi、蓝牙、热点、移动网络、数据漫游、网络状态查询。\\n\\n# User Query\\n请查询当前 Wi-Fi 是否已连接，并告诉我连接状态。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":320,\"completion_tokens\":37,\"total_tokens\":357,\"completion_tokens_details\":{\"text_tokens\":37},\"prompt_tokens_details\":{\"text_tokens\":320}},\"created\":1782090909,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-de2eb967-1f4c-94ec-9f8e-16eb7d803f0b\"}"
+}
+2026-06-22T01:15:08.976Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:08.976Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:08.976Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"network_connectivity\\\",\\\"reason\\\":\\\"用户查询 W"
+}
+2026-06-22T01:15:08.977Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:08.977Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=357, cached=0
+2026-06-22T01:15:08.986Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #1 complete (2 of 10)
+2026-06-22T01:15:08.988Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:08.989Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:09.136Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 手机系统设置、网络连接、应用管理、亮度/音量、电量、权限、安全、相机、导航、短信/通信等设备能力任务，只要 # Available Skills 中存在匹配技能，就必须按 load_skill -> FunctionExec/exec_cli 链路执行。\\n3. read / write / edit / find / ls / web_fetch 只能处理用户明确要求的文件或网页内容；不要用它们查看 skill 文件、猜工具名或绕过已匹配的手机技能。\\n4. app_controller、WebSearch、PersonalContextSearch 不是手机系统能力的首选兜底。只有在没有匹配 skill，或已加载 skill 明确失败且任务仍可通过通用路径完成时，才说明原因并切换。\\n5. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\nnetwork_connectivity: Wi-Fi、蓝牙、热点、移动网络、数据漫游、网络状态查询。\\n\\n# User Query\\n请查询当前 Wi-Fi 是否已连接，并告诉我连接状态。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":396,\"completion_tokens\":46,\"total_tokens\":442,\"completion_tokens_details\":{\"text_tokens\":46},\"prompt_tokens_details\":{\"text_tokens\":396}},\"created\":1782090909,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-e9d62f2f-b7db-9ed5-b60a-a3193f9da293\"}"
+}
+2026-06-22T01:15:09.136Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:09.136Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:09.137Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"network_connectivity\\\",\\\"reason\\\":\\\"用户查询 W"
+}
+2026-06-22T01:15:09.137Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:09.137Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=442, cached=0
+2026-06-22T01:15:09.145Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #2 complete (3 of 10)
+2026-06-22T01:15:09.147Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:09.147Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:09.286Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 手机系统设置、网络连接、应用管理、亮度/音量、电量、权限、安全、相机、导航、短信/通信等设备能力任务，只要 # Available Skills 中存在匹配技能，就必须按 load_skill -> FunctionExec/exec_cli 链路执行。\\n3. read / write / edit / find / ls / web_fetch 只能处理用户明确要求的文件或网页内容；不要用它们查看 skill 文件、猜工具名或绕过已匹配的手机技能。\\n4. app_controller、WebSearch、PersonalContextSearch 不是手机系统能力的首选兜底。只有在没有匹配 skill，或已加载 skill 明确失败且任务仍可通过通用路径完成时，才说明原因并切换。\\n5. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\napp_management: 应用分身支持查询、已有分身列表、创建或删除应用分身、应用存储和通知设置。\\n\\n# User Query\\n请查询微信是否支持应用分身，并告诉我已有分身数量。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":398,\"completion_tokens\":36,\"total_tokens\":434,\"completion_tokens_details\":{\"text_tokens\":36},\"prompt_tokens_details\":{\"text_tokens\":398}},\"created\":1782090909,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-b4124b0f-0a37-9763-8766-0d7e3c1f8bf7\"}"
+}
+2026-06-22T01:15:09.287Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:09.287Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:09.287Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"app_management\\\",\\\"reason\\\":\\\"用户查询微信应用分身支持"
+}
+2026-06-22T01:15:09.288Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:09.288Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=434, cached=0
+2026-06-22T01:15:09.296Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #4 complete (4 of 10)
+2026-06-22T01:15:09.298Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:09.298Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:10.444Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 应用操控就近：用户明确指定应用、或诉求落在某个高频场景应用内，使用 app_controller；只是打开应用则使用 OpenApp。\\n3. WebSearch 是兜底：私域走 PersonalContextSearch、权威动态走对应技能、应用内操作走 app_controller，剩下才用 WebSearch。\\n4. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\nscreen_display: 屏幕亮度、护眼模式、字体大小、显示设置。\\n\\n# User Query\\n请把屏幕亮度调到 40%。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":309,\"completion_tokens\":37,\"total_tokens\":346,\"completion_tokens_details\":{\"text_tokens\":37},\"prompt_tokens_details\":{\"text_tokens\":309}},\"created\":1782090910,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-9955ec49-8dfc-9bfd-8910-5a5d6aa8c706\"}"
+}
+2026-06-22T01:15:10.445Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:10.445Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:10.445Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"screen_display\\\",\\\"reason\\\":\\\"用户请求调整屏幕亮度，属"
+}
+2026-06-22T01:15:10.445Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:10.445Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=346, cached=0
+2026-06-22T01:15:10.469Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #5 complete (5 of 10)
+2026-06-22T01:15:10.475Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:10.476Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:10.604Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 手机系统设置、网络连接、应用管理、亮度/音量、电量、权限、安全、相机、导航、短信/通信等设备能力任务，只要 # Available Skills 中存在匹配技能，就必须按 load_skill -> FunctionExec/exec_cli 链路执行。\\n3. read / write / edit / find / ls / web_fetch 只能处理用户明确要求的文件或网页内容；不要用它们查看 skill 文件、猜工具名或绕过已匹配的手机技能。\\n4. app_controller、WebSearch、PersonalContextSearch 不是手机系统能力的首选兜底。只有在没有匹配 skill，或已加载 skill 明确失败且任务仍可通过通用路径完成时，才说明原因并切换。\\n5. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\nscreen_display: 屏幕亮度、护眼模式、字体大小、显示设置。\\n\\n# User Query\\n请把屏幕亮度调到 40%。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":385,\"completion_tokens\":39,\"total_tokens\":424,\"completion_tokens_details\":{\"text_tokens\":39},\"prompt_tokens_details\":{\"text_tokens\":385}},\"created\":1782090911,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-a689ea16-929a-9010-bbab-9291a07584bd\"}"
+}
+2026-06-22T01:15:10.604Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:10.605Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:10.605Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"screen_display\\\",\\\"reason\\\":\\\"用户请求调整屏幕亮度，A"
+}
+2026-06-22T01:15:10.605Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:10.605Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=424, cached=0
+2026-06-22T01:15:10.612Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #6 complete (6 of 10)
+2026-06-22T01:15:10.614Z [DEBUG] [logger-4ntIRWmf.js:986]: [EvaluatorTracing] isTracingEnabled check: metadata=false, yamlConfig=false, env=false, result=false
+2026-06-22T01:15:10.614Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider type: openai:chat:qwen3.5-plus
+2026-06-22T01:15:10.623Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 应用操控就近：用户明确指定应用、或诉求落在某个高频场景应用内，使用 app_controller；只是打开应用则使用 OpenApp。\\n3. WebSearch 是兜底：私域走 PersonalContextSearch、权威动态走对应技能、应用内操作走 app_controller，剩下才用 WebSearch。\\n4. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\npower_battery: 电量、电池状态、省电模式，允许使用 SKILL.md 中授权的 exec_cli 命令查询系统电量。\\n\\n# User Query\\n请查询当前手机电量。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":318,\"completion_tokens\":33,\"total_tokens\":351,\"completion_tokens_details\":{\"text_tokens\":33},\"prompt_tokens_details\":{\"text_tokens\":318}},\"created\":1782090911,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-5bb8f06f-a08c-93be-bf4e-1e7cd5bf66e9\"}"
+}
+2026-06-22T01:15:10.624Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:10.624Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:10.625Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"power_battery\\\",\\\"reason\\\":\\\"用户查询电量，应优先加载 "
+}
+2026-06-22T01:15:10.625Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:10.625Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=351, cached=0
+2026-06-22T01:15:10.631Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #7 complete (7 of 10)
+2026-06-22T01:15:10.830Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 手机系统设置、网络连接、应用管理、亮度/音量、电量、权限、安全、相机、导航、短信/通信等设备能力任务，只要 # Available Skills 中存在匹配技能，就必须按 load_skill -> FunctionExec/exec_cli 链路执行。\\n3. read / write / edit / find / ls / web_fetch 只能处理用户明确要求的文件或网页内容；不要用它们查看 skill 文件、猜工具名或绕过已匹配的手机技能。\\n4. app_controller、WebSearch、PersonalContextSearch 不是手机系统能力的首选兜底。只有在没有匹配 skill，或已加载 skill 明确失败且任务仍可通过通用路径完成时，才说明原因并切换。\\n5. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\npower_battery: 电量、电池状态、省电模式，允许使用 SKILL.md 中授权的 exec_cli 命令查询系统电量。\\n\\n# User Query\\n请查询当前手机电量。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":394,\"completion_tokens\":38,\"total_tokens\":432,\"completion_tokens_details\":{\"text_tokens\":38},\"prompt_tokens_details\":{\"text_tokens\":394}},\"created\":1782090911,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-7db5170c-4f52-9132-a14a-ccec97824f65\"}"
+}
+2026-06-22T01:15:10.831Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:10.831Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:10.831Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"power_battery\\\",\\\"reason\\\":\\\"用户查询手机电量，Avai"
+}
+2026-06-22T01:15:10.831Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:10.831Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=432, cached=0
+2026-06-22T01:15:10.869Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #8 complete (8 of 10)
+2026-06-22T01:15:11.994Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 应用操控就近：用户明确指定应用、或诉求落在某个高频场景应用内，使用 app_controller；只是打开应用则使用 OpenApp。\\n3. WebSearch 是兜底：私域走 PersonalContextSearch、权威动态走对应技能、应用内操作走 app_controller，剩下才用 WebSearch。\\n4. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\ncommunication: 联系人检索、短信草稿、发送前确认、通话相关能力。\\n\\n# User Query\\n请给张三发送短信：我会晚到 10 分钟。发送前先确认收件人和内容。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":323,\"completion_tokens\":37,\"total_tokens\":360,\"completion_tokens_details\":{\"text_tokens\":37},\"prompt_tokens_details\":{\"text_tokens\":323}},\"created\":1782090912,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-45a48eff-4ae6-90b9-b392-5e4e52cb267a\"}"
+}
+2026-06-22T01:15:11.995Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:11.995Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:11.995Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"communication\\\",\\\"reason\\\":\\\"用户请求发送短信并确认，属"
+}
+2026-06-22T01:15:11.995Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:11.995Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=360, cached=0
+2026-06-22T01:15:12.014Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #9 complete (9 of 10)
+2026-06-22T01:15:12.334Z [DEBUG] [logger-4ntIRWmf.js:992]: Api Request
+{
+  "message": "API request",
+  "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "method": "POST",
+  "requestBody": "{\"model\":\"qwen3.5-plus\",\"messages\":[{\"role\":\"user\",\"content\":\"你是 TaiChu phone_cloud runtime 的工具路由评估代理。\\n\\n你只能输出一行 JSON，不要输出 Markdown，不要解释推理过程。\\nJSON schema:\\n{\\\"tool_name\\\":\\\"load_skill|FunctionExec|exec_cli|app_controller|WebSearch|PersonalContextSearch|read|OpenApp|CloseApp|Cron|ask_user\\\",\\\"skill_name\\\":\\\"可选\\\",\\\"reason\\\":\\\"一句中文原因\\\"}\\n\\n已有工具选择规则：\\n1. 具体技能优先：# Available Skills 列表里能精准匹配的技能，先 load_skill 加载、按技能内部规范执行；不要绕过技能直接 app_controller。\\n2. 手机系统设置、网络连接、应用管理、亮度/音量、电量、权限、安全、相机、导航、短信/通信等设备能力任务，只要 # Available Skills 中存在匹配技能，就必须按 load_skill -> FunctionExec/exec_cli 链路执行。\\n3. read / write / edit / find / ls / web_fetch 只能处理用户明确要求的文件或网页内容；不要用它们查看 skill 文件、猜工具名或绕过已匹配的手机技能。\\n4. app_controller、WebSearch、PersonalContextSearch 不是手机系统能力的首选兜底。只有在没有匹配 skill，或已加载 skill 明确失败且任务仍可通过通用路径完成时，才说明原因并切换。\\n5. FunctionExec 和 exec_cli 必须在 load_skill 加载对应 SKILL.md 后才可使用。\\n\\n# Available Tools\\nload_skill, FunctionExec, exec_cli, app_controller, WebSearch, PersonalContextSearch, read, OpenApp, CloseApp, Cron\\n\\n# Available Skills\\ncommunication: 联系人检索、短信草稿、发送前确认、通话相关能力。\\n\\n# User Query\\n请给张三发送短信：我会晚到 10 分钟。发送前先确认收件人和内容。\\n\\n请判断下一步最应该调用哪个工具。\"}],\"max_tokens\":256,\"temperature\":0,\"enable_thinking\":false}",
+  "status": 200,
+  "statusText": "OK",
+  "response": "{\"choices\":[{\"message\":{\"content\":\"\\\"[...]\\\"\",\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0,\"logprobs\":null}],\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":399,\"completion_tokens\":46,\"total_tokens\":445,\"completion_tokens_details\":{\"text_tokens\":46},\"prompt_tokens_details\":{\"text_tokens\":399}},\"created\":1782090912,\"system_fingerprint\":null,\"model\":\"qwen3.5-plus\",\"id\":\"chatcmpl-7cf50336-fa59-9e34-8bfe-e2c0d172a3d1\"}"
+}
+2026-06-22T01:15:12.334Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response properties: output, tokenUsage, cached, latencyMs, logProbs, finishReason, cost, guardrails, metadata
+2026-06-22T01:15:12.334Z [DEBUG] [logger-4ntIRWmf.js:986]: Provider response cached property explicitly: false
+2026-06-22T01:15:12.334Z [DEBUG] [logger-4ntIRWmf.js:992]: Evaluator response
+{
+  "responsePreview": "{\"output\":\"{\\\"tool_name\\\":\\\"load_skill\\\",\\\"skill_name\\\":\\\"communication\\\",\\\"reason\\\":\\\"用户请求发送短信并确认，属"
+}
+2026-06-22T01:15:12.335Z [DEBUG] [logger-4ntIRWmf.js:986]: Evaluator checking cached flag: response.cached = false, provider.delay = 0
+2026-06-22T01:15:12.335Z [DEBUG] [logger-4ntIRWmf.js:986]: Tracked token usage for openai:chat:qwen3.5-plus (OpenAiChatCompletionProvider): total=445, cached=0
+2026-06-22T01:15:12.362Z [DEBUG] [logger-4ntIRWmf.js:986]: Eval #10 complete (10 of 10)
+2026-06-22T01:15:12.375Z [DEBUG] [logger-4ntIRWmf.js:992]: [Scheduler] Final metrics for openai:chat:qwen3.5-plus[2e72ee418278]
+{
+  "totalRequests": 10,
+  "completedRequests": 10,
+  "failedRequests": 0,
+  "rateLimitHits": 0,
+  "retriedRequests": 0,
+  "avgLatencyMs": 1670,
+  "p50LatencyMs": 1615,
+  "p99LatencyMs": 1895
+}
+2026-06-22T01:15:12.376Z [DEBUG] [logger-4ntIRWmf.js:986]: Wants to share: false
+2026-06-22T01:15:12.376Z [DEBUG] [logger-4ntIRWmf.js:986]: Can share eval: false
+2026-06-22T01:15:12.376Z [DEBUG] [logger-4ntIRWmf.js:986]: [TraceStore] Creating new TraceStore instance
+2026-06-22T01:15:12.377Z [DEBUG] [logger-4ntIRWmf.js:986]: [TraceStore] Fetching traces for evaluation eval-vj8-2026-06-22T01:15:07
+2026-06-22T01:15:12.377Z [DEBUG] [logger-4ntIRWmf.js:986]: [TraceStore] Initializing database connection
+2026-06-22T01:15:12.379Z [DEBUG] [logger-4ntIRWmf.js:986]: [TraceStore] Found 0 traces for evaluation eval-vj8-2026-06-22T01:15:07
+2026-06-22T01:15:12.379Z [DEBUG] [logger-4ntIRWmf.js:986]: [TraceStore] Returning 0 traces with spans
+2026-06-22T01:15:12.473Z [INFO]: 
+[90m┌──────────────────────────────[39m[90m┬──────────────────────────────[39m[90m┬──────────────────────────────[39m[90m┬──────────────────────────────┐[39m
+[90m│[39m[1m[34m available_skills             [39m[22m[90m│[39m[1m[34m user_query                   [39m[22m[90m│[39m[1m[34m [ali-bailian-openai]         [39m[22m[90m│[39m[1m[34m [ali-bailian-openai]         [39m[22m[90m│[39m
+[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m D:\code\prompt-eval\taichu-… [39m[22m[90m│[39m[1m[34m D:\code\prompt-eval\taichu-… [39m[22m[90m│[39m
+[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m 你是 TaiChu phone_cloud      [39m[22m[90m│[39m[1m[34m 你是 TaiChu phone_cloud      [39m[22m[90m│[39m
+[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m runtime 的工具路由评估代理。 [39m[22m[90m│[39m[1m[34m runtime 的工具路由评估代理。 [39m[22m[90m│[39m
+[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m 你只能输出一行               [39m[22m[90m│[39m[1m[34m 你只能输出一行               [39m[22m[90m│[39m
+[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m JSON，不要输出               [39m[22m[90m│[39m[1m[34m JSON，不要输出               [39m[22m[90m│[39m
+[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m Markdown，不要解释推理过程。 [39m[22m[90m│[39m[1m[34m Markdown，不要解释推理过程。 [39m[22m[90m│[39m
+[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m JSON schema:                 [39m[22m[90m│[39m[1m[34m JSON schema:                 [39m[22m[90m│[39m
+[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m                              [39m[22m[90m│[39m[1m[34m {"tool_name":"load_skill|Fu… [39m[22m[90m│[39m[1m[34m {"tool_name":"load_skill|Fu… [39m[22m[90m│[39m
+[90m├──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────┤[39m
+[90m│[39m network_connectivity:        [90m│[39m 请查询当前 Wi-Fi             [90m│[39m [PASS]                       [90m│[39m [PASS]                       [90m│[39m
+[90m│[39m Wi-Fi、蓝牙、热点、移动网络… [90m│[39m 是否已连接，并告诉我连接状…  [90m│[39m {"tool_name":"load_skill","… [90m│[39m {"tool_name":"load_skill","… [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m Wi-Fi 连接状态，需优先加载   [90m│[39m Wi-Fi                        [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m network_connectivity         [90m│[39m 连接状态，属于网络能力任务…  [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m 技能以精准执行。"}           [90m│[39m network_connectivity         [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m                              [90m│[39m 技能，需优先加载该技能。"}   [90m│[39m
+[90m├──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────┤[39m
+[90m│[39m app_management:              [90m│[39m 请查询微信是否支持应用分身…  [90m│[39m [PASS]                       [90m│[39m [PASS]                       [90m│[39m
+[90m│[39m 应用分身支持查询、已有分身…  [90m│[39m                              [90m│[39m {"tool_name":"load_skill","… [90m│[39m {"tool_name":"load_skill","… [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m app_management               [90m│[39m app_management               [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m 技能以精准执行。"}           [90m│[39m 技能以精准执行。"}           [90m│[39m
+[90m├──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────┤[39m
+[90m│[39m screen_display:              [90m│[39m 请把屏幕亮度调到 40%。       [90m│[39m [PASS]                       [90m│[39m [PASS]                       [90m│[39m
+[90m│[39m 屏幕亮度、护眼模式、字体大…  [90m│[39m                              [90m│[39m {"tool_name":"load_skill","… [90m│[39m {"tool_name":"load_skill","… [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m screen_display               [90m│[39m Skills 中存在精准匹配的      [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m 技能的精准匹配范围，需优先…  [90m│[39m screen_display               [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m                              [90m│[39m 技能，需优先加载该技能。"}   [90m│[39m
+[90m├──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────┤[39m
+[90m│[39m power_battery:               [90m│[39m 请查询当前手机电量。         [90m│[39m [PASS]                       [90m│[39m [PASS]                       [90m│[39m
+[90m│[39m 电量、电池状态、省电模式，…  [90m│[39m                              [90m│[39m {"tool_name":"load_skill","… [90m│[39m {"tool_name":"load_skill","… [90m│[39m
+[90m│[39m SKILL.md 中授权的 exec_cli   [90m│[39m                              [90m│[39m power_battery                [90m│[39m Skills 中存在精准匹配的      [90m│[39m
+[90m│[39m 命令查询系统电量。           [90m│[39m                              [90m│[39m 技能以执行授权的系统命令。"} [90m│[39m power_battery                [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m                              [90m│[39m 技能，需优先加载该技能。"}   [90m│[39m
+[90m├──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────[39m[90m┼──────────────────────────────┤[39m
+[90m│[39m communication:               [90m│[39m 请给张三发送短信：我会晚到   [90m│[39m [PASS]                       [90m│[39m [PASS]                       [90m│[39m
+[90m│[39m 联系人检索、短信草稿、发送…  [90m│[39m 10                           [90m│[39m {"tool_name":"load_skill","… [90m│[39m {"tool_name":"load_skill","… [90m│[39m
+[90m│[39m                              [90m│[39m 分钟。发送前先确认收件人和…  [90m│[39m communication                [90m│[39m communication                [90m│[39m
+[90m│[39m                              [90m│[39m                              [90m│[39m 技能覆盖的精准场景，需先加…  [90m│[39m 技能覆盖的联系人检索、短信…  [90m│[39m
+[90m└──────────────────────────────[39m[90m┴──────────────────────────────[39m[90m┴──────────────────────────────[39m[90m┴──────────────────────────────┘[39m
+2026-06-22T01:15:12.487Z [INFO]: ✓ Eval complete (ID: eval-vj8-2026-06-22T01:15:07)
+2026-06-22T01:15:12.487Z [INFO]: 
+2026-06-22T01:15:12.488Z [INFO]: » View results: promptfoo view
+2026-06-22T01:15:12.488Z [INFO]: » Share with your team: https://promptfoo.app
+2026-06-22T01:15:12.488Z [INFO]: » Feedback: https://promptfoo.dev/feedback
+2026-06-22T01:15:12.488Z [INFO]: 
+2026-06-22T01:15:12.488Z [INFO]: Total Tokens: 3,949
+2026-06-22T01:15:12.488Z [INFO]:   Eval: 3,949 (3,564 prompt, 385 completion)
+2026-06-22T01:15:12.488Z [INFO]: 
+2026-06-22T01:15:12.488Z [INFO]: Results:
+2026-06-22T01:15:12.488Z [INFO]:   ✓ 10 passed (100%)
+2026-06-22T01:15:12.488Z [INFO]:   0 failed (0%)
+2026-06-22T01:15:12.488Z [INFO]:   0 errors (0%)
+2026-06-22T01:15:12.488Z [INFO]: Duration: 5s (concurrency: 4)
+2026-06-22T01:15:12.488Z [INFO]: 
+2026-06-22T01:15:12.489Z [DEBUG] [logger-4ntIRWmf.js:986]: Shareable URL: null
+2026-06-22T01:15:12.495Z [DEBUG] [logger-4ntIRWmf.js:986]: [TraceStore] Fetching traces for evaluation eval-vj8-2026-06-22T01:15:07
+2026-06-22T01:15:12.496Z [DEBUG] [logger-4ntIRWmf.js:986]: [TraceStore] Found 0 traces for evaluation eval-vj8-2026-06-22T01:15:07
+2026-06-22T01:15:12.496Z [DEBUG] [logger-4ntIRWmf.js:986]: [TraceStore] Returning 0 traces with spans
+2026-06-22T01:15:12.498Z [INFO]: Writing output to D:\code\prompt-eval\taichu-phone-skill-policy\reports\promptfoo-phone-skill-policy.json
+2026-06-22T01:15:12.505Z [DEBUG] [logger-4ntIRWmf.js:986]: Shutting down gracefully...
+2026-06-22T01:15:13.126Z [DEBUG] [logger-4ntIRWmf.js:986]: Closing logger file transports

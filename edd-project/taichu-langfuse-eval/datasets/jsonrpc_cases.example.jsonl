@@ -1,0 +1,1 @@
+{"id":"jsonrpc-health-example","name":"JSON-RPC health example","kind":"jsonrpc","enabled":false,"jsonrpc":{"url":"http://127.0.0.1:8080/rpc","method":"health.check","params":{}},"timeout_seconds":30,"expect":{"exit_code":0,"jsonrpc_result_contains":{"status":"ok"}},"metadata":{"component":"jsonrpc","kind":"api-smoke"}}

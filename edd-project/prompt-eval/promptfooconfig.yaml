@@ -1,0 +1,61 @@
+description: Prompt evaluation suite
+
+prompts:
+  - file://prompts/assistant.txt
+  - file://prompts/assistant2.txt
+
+providers:
+  - id: openai:chat:qwen3.5-plus
+    label: ali-bailian-openai
+    config:
+      apiBaseUrl: https://dashscope.aliyuncs.com/compatible-mode/v1
+      apiKeyEnvar: DASHSCOPE_API_KEY
+      temperature: 0.2
+      max_tokens: 1024
+      showThinking: false
+      passthrough:
+        enable_thinking: false
+
+defaultTest:
+  options:
+    provider:
+      id: openai:chat:qwen3.5-plus
+      config:
+        apiBaseUrl: https://dashscope.aliyuncs.com/compatible-mode/v1
+        apiKeyEnvar: DASHSCOPE_API_KEY
+        temperature: 0
+        showThinking: false
+        passthrough:
+          enable_thinking: false
+
+tests:
+  - vars:
+      task: "用三句话解释什么是 prompt evaluation，并给出一个适合初学者的例子。"
+    assert:
+      - type: contains
+        value: "prompt"
+      - type: llm-rubric
+        metric: 回答完整度 # UI会单独聚合这个指标平均分
+        threshold: 0.8
+        value: "打分规则0–1分：
+          1分：完整给出退货步骤、时效、运费规则
+          0.5分：只说了部分步骤，信息不全
+          0分：答非所问、推诿、无有效信息
+          回答必须是中文，结构清晰，并包含一个具体例子。"
+
+  - vars:
+      task: "把下面这句话改写得更适合发给客户：我们系统坏了，晚点再说。"
+    assert:
+      - type: llm-rubric
+        metric: 语气专业、礼貌
+        value: "语气专业、礼貌，说明正在处理问题，不甩锅，不超过80个中文字符。"
+
+  - vars:
+      task: "只输出 JSON：给出一个包含 name 和 reason 字段的对象，主题是 prompt 评测。"
+    assert:
+      - type: is-json
+      - type: javascript
+        metric: 输出的schema正确
+        value: |
+          const obj = JSON.parse(output);
+          return typeof obj.name === 'string' && typeof obj.reason === 'string';

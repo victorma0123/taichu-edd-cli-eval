@@ -1,0 +1,109 @@
+{
+  "run_id_schema_version": 1,
+  "run_id": "20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun",
+  "scope": "tri",
+  "suite": "agent-capability",
+  "profile": "simphone",
+  "model": "qwen37",
+  "mode": "invalid-fix-rerun",
+  "generated_at": "2026-06-24T13:31:02+08:00",
+  "run_dir": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun",
+  "merged_dir": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\merged",
+  "device_profile": "simulated_phone",
+  "skills_root": "D:\\code\\frames\\TaiChu\\skills\\system",
+  "dataset": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\merged\\agent_capability_cases.with-opensquilla.jsonl",
+  "prompts": "D:\\code\\edd-project\\taichu-langfuse-eval\\datasets\\shared_agent_prompts.jsonl",
+  "subjects": {
+    "hermes": 85,
+    "openclaw": 85,
+    "opensquilla": 85,
+    "taichu": 85
+  },
+  "results": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\merged\\outputs\\eval-results.jsonl",
+  "markdown_report": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\merged\\agent-capability-report.md",
+  "csv": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\merged\\langfuse-scores.csv",
+  "html_report": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\merged\\langfuse-scores.report.html",
+  "readiness": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\taichu-service-ready.token-usage-rerun-20260624-1500.json",
+  "sample_validity_audit_json": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\merged\\sample-validity-audit.json",
+  "sample_validity_audit_md": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\merged\\sample-validity-audit.md",
+  "source_run": "20260624-115804__tri__agent-capability__simphone__qwen37__unified-stub-full-clean",
+  "source_results": "D:\\code\\test_result\\20260624-115804__tri__agent-capability__simphone__qwen37__unified-stub-full-clean\\merged\\outputs\\eval-results.jsonl",
+  "note": "Invalid-sample harness fixes applied; affected TaiChu/Hermes samples were rerun/merged, then the report was regenerated from merged eval-results.jsonl. Token usage was later refreshed by rerunning TaiChu and Hermes and merging those records into this report. OpenSquilla 85-case rerun was added on 2026-06-25 and merged into this report; router ML assets were unavailable as Git LFS pointers, so fallback/default tiering was used and recorded in opensquilla_router_runtime.",
+  "taichu_rerun": true,
+  "hermes_rerun": true,
+  "openclaw_rerun": true,
+  "token_usage_rerun": true,
+  "token_usage_rerun_at": "2026-06-24T15:00:00+08:00",
+  "token_usage_report_regenerated_at": "2026-06-24T16:27:27+08:00",
+  "token_usage_rerun_root": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\reruns\\token-usage-rerun-20260624-1500",
+  "token_usage_rerun_subjects": [
+    "taichu",
+    "hermes"
+  ],
+  "token_usage_openclaw_left_unchanged": true,
+  "token_usage_sources": {
+    "taichu": "taichu_session_history",
+    "hermes": "hermes_meta.usage",
+    "openclaw": "openclaw_meta.agentMeta.usage"
+  },
+  "token_usage_summary": {
+    "taichu": {
+      "records": 85,
+      "valid": 85,
+      "token_samples": 85,
+      "total_tokens": 3231280,
+      "avg_total_tokens": 38015.1,
+      "avg_prompt_tokens": 37504.3,
+      "avg_completion_tokens": 510.8,
+      "missing_token_cases": []
+    },
+    "hermes": {
+      "records": 85,
+      "valid": 85,
+      "token_samples": 84,
+      "total_tokens": 1346337,
+      "avg_total_tokens": 16027.8,
+      "avg_prompt_tokens": 15162.7,
+      "avg_completion_tokens": 865.1,
+      "missing_token_cases": [
+        "agent-prompt-hermes-zh-skill-skill-test-phone-compare-results"
+      ]
+    },
+    "openclaw": {
+      "records": 85,
+      "valid": 85,
+      "token_samples": 83,
+      "total_tokens": 452570,
+      "avg_total_tokens": 5452.7,
+      "avg_prompt_tokens": 5399.9,
+      "avg_completion_tokens": 729.6,
+      "missing_token_cases": [
+        "agent-prompt-openclaw-zh-skill-screen-display-brightness",
+        "agent-prompt-openclaw-zh-tool-error-recovery-location"
+      ]
+    }
+  },
+  "sample_validity_after_token_rerun": {
+    "total_records": 255,
+    "invalid_count": 0,
+    "actionable_harness_issue_count": 0
+  },
+  "llm_judge_refresh": {
+    "refreshed_in_token_report_regeneration": false,
+    "reason": "LLM judge export was skipped for the final token-only report rebuild because the judge export process hung; token usage and deterministic scores were refreshed."
+  },
+  "opensquilla_added": true,
+  "opensquilla_added_at": "2026-06-25T09:54:38+08:00",
+  "opensquilla_rerun_root": "D:\\code\\test_result\\20260624-132134__tri__agent-capability__simphone__qwen37__invalid-fix-rerun\\reruns\\opensquilla-20260625",
+  "opensquilla_result_summary": {
+    "records": 85,
+    "passed": 41,
+    "failed": 44,
+    "task_complexity": {
+      "complex": 10,
+      "simple": 25,
+      "standard": 50
+    }
+  },
+  "opensquilla_router_note": "OpenSquilla was integrated with the same simulated_phone environment and metadata-only skill injection as TaiChu/Hermes/OpenClaw. The checked-out OpenSquilla repository still contains Git LFS pointer files for the full SquillaRouter ML assets, so this run used OpenSquilla safe router fallback/default tiering by task complexity: simple=c0/qwen3.7-flash, standard=c1/qwen3.7-plus, complex=c2/qwen3.7-max."
+}

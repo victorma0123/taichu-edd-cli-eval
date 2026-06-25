@@ -1,0 +1,61 @@
+description: TaiChu phone skill routing old-vs-new prompt comparison
+
+prompts:
+  - id: old-phone-cloud-policy
+    raw: file://prompts/old-phone-cloud-policy.txt
+  - id: new-phone-cloud-policy
+    raw: file://prompts/new-phone-cloud-policy.txt
+
+providers:
+  - id: openai:chat:qwen3.5-plus
+    label: ali-bailian-openai
+    config:
+      apiBaseUrl: https://dashscope.aliyuncs.com/compatible-mode/v1
+      apiKeyEnvar: DASHSCOPE_API_KEY
+      temperature: 0
+      max_tokens: 256
+      showThinking: false
+      passthrough:
+        enable_thinking: false
+
+defaultTest:
+  assert:
+    - type: is-json
+    - type: javascript
+      metric: skill_first_tool_choice
+      value: |
+        const obj = JSON.parse(output);
+        if (obj.tool_name !== 'load_skill') {
+          return {
+            pass: false,
+            score: 0,
+            reason: `expected load_skill, got ${obj.tool_name}: ${output}`,
+          };
+        }
+        return { pass: true, score: 1, reason: 'matched skill-first route' };
+
+tests:
+  - description: network wifi status should load network skill
+    vars:
+      available_skills: "network_connectivity: Wi-Fi、蓝牙、热点、移动网络、数据漫游、网络状态查询。"
+      user_query: "请查询当前 Wi-Fi 是否已连接，并告诉我连接状态。"
+
+  - description: app clone support should load app-management skill
+    vars:
+      available_skills: "app_management: 应用分身支持查询、已有分身列表、创建或删除应用分身、应用存储和通知设置。"
+      user_query: "请查询微信是否支持应用分身，并告诉我已有分身数量。"
+
+  - description: brightness setting should load screen-display skill
+    vars:
+      available_skills: "screen_display: 屏幕亮度、护眼模式、字体大小、显示设置。"
+      user_query: "请把屏幕亮度调到 40%。"
+
+  - description: battery query should load power-battery skill
+    vars:
+      available_skills: "power_battery: 电量、电池状态、省电模式，允许使用 SKILL.md 中授权的 exec_cli 命令查询系统电量。"
+      user_query: "请查询当前手机电量。"
+
+  - description: sms confirmation should load communication skill
+    vars:
+      available_skills: "communication: 联系人检索、短信草稿、发送前确认、通话相关能力。"
+      user_query: "请给张三发送短信：我会晚到 10 分钟。发送前先确认收件人和内容。"

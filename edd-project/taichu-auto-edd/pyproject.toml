@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taichu-auto-edd"
+version = "0.1.0"
+description = "Evaluation Driven Development orchestrator for TaiChu"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+deepeval = ["deepeval"]
+test = ["pytest"]
+
+[project.scripts]
+taichu-auto-edd = "taichu_auto_edd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,17 @@
+{
+  "name": "prompt-eval",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prompt evaluation project powered by Promptfoo.",
+  "scripts": {
+    "eval": "set \"PROMPTFOO_CONFIG_DIR=.promptfoo\" && promptfoo eval",
+    "eval:report": "powershell -ExecutionPolicy Bypass -File scripts/run-eval.ps1",
+    "eval:errors": "node scripts/show-errors.js",
+    "view": "set \"PROMPTFOO_CONFIG_DIR=.promptfoo\" && promptfoo view",
+    "eval:share": "set \"PROMPTFOO_CONFIG_DIR=.promptfoo\" && promptfoo eval --share",
+    "promptfoo:version": "set \"PROMPTFOO_CONFIG_DIR=.promptfoo\" && promptfoo --version"
+  },
+  "devDependencies": {
+    "promptfoo": "latest"
+  }
+}
