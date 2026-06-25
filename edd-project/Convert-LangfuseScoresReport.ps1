@@ -241,6 +241,7 @@ return 'unknown';
 function fmtInt(v){return v==null?'未采集':Math.round(Number(v)).toLocaleString('zh-CN');}
 function fmt2(v){return v==null?'未采集':Number(v).toFixed(2);}
 function avgNumber(values){values=values.filter(function(v){return typeof v==='number'&&!isNaN(v);});return values.length?values.reduce(function(a,b){return a+b;},0)/values.length:null;}
+function observedResponseChars(d,raw){var responseChars=numberOrNull(raw.response_chars);if(responseChars==null)return null;var preview=String(d.response_preview||'').trim();var previewLen=preview.length;var subject=String(d.subject||'').toLowerCase();if(subject==='opensquilla'&&responseChars>4000&&previewLen>0&&previewLen<1500)return previewLen;return responseChars;}
 function tokenStats(){
 var by={};
 frameworks.forEach(function(f){by[f]={framework:f,total:0,valid:0,tokenSamples:0,prompt:0,completion:0,totalTokens:0,largeTokens:0,smallTokens:0,unknownTokens:0,cached:0,apiCalls:[],responseChars:[],latencyMs:[],durationSeconds:[],toolCalls:[],adapterToolCalls:[],models:{}};});
@@ -256,7 +257,7 @@ if(usage.prompt!=null||usage.completion!=null||usage.total!=null){s.tokenSamples
 var apiCalls=numberOrNull(usage.api_calls);
 if(apiCalls!=null)s.apiCalls.push(apiCalls);
 var raw=rawMetric(d,'engineering_efficiency');
-var responseChars=numberOrNull(raw.response_chars);
+var responseChars=observedResponseChars(d,raw);
 var latencyMs=numberOrNull(raw.latency_ms);
 var duration=numberOrNull(raw.duration_seconds);
 var toolCount=numberOrNull(raw.tool_call_count);
@@ -273,7 +274,7 @@ function renderTokenUsageSummary(){
 var stats=tokenStats();
 var hasTokens=stats.some(function(s){return s.tokenSamples>0;});
 var rows=stats.map(function(s){var avgTotal=s.tokenSamples?s.totalTokens/s.tokenSamples:null;var avgPrompt=s.tokenSamples?s.prompt/s.tokenSamples:null;var avgCompletion=s.tokenSamples?s.completion/s.tokenSamples:null;var avgApi=avgNumber(s.apiCalls);var perCall=(avgTotal!=null&&avgApi!=null&&avgApi>0)?avgTotal/avgApi:null;var models=Object.keys(s.models).sort(function(a,b){return s.models[b]-s.models[a];}).slice(0,4).map(function(m){return m+' x'+s.models[m];}).join('\\n')||'未采集';return '<tr><td>'+esc(s.framework)+'</td><td class="num">'+s.valid+'</td><td class="num">'+s.tokenSamples+'/'+s.valid+'</td><td class="num">'+fmtInt(s.totalTokens||null)+'</td><td class="num">'+fmtInt(s.largeTokens||null)+'</td><td class="num">'+fmtInt(s.smallTokens||null)+'</td><td class="num">'+fmtInt(avgTotal)+'</td><td class="num">'+fmt2(avgApi)+'</td><td class="num">'+fmtInt(perCall)+'</td><td class="num">'+fmtInt(avgPrompt)+'</td><td class="num">'+fmtInt(avgCompletion)+'</td><td><div class="pre">'+esc(models)+'</div></td><td class="num">'+fmtInt(avgNumber(s.responseChars))+'</td><td class="num">'+(avgNumber(s.latencyMs)==null?'未采集':Math.round(avgNumber(s.latencyMs)).toLocaleString('zh-CN'))+'</td><td class="num">'+(avgNumber(s.durationSeconds)==null?'未采集':avgNumber(s.durationSeconds).toFixed(1))+'</td><td class="num">'+(avgNumber(s.toolCalls)==null?'未采集':avgNumber(s.toolCalls).toFixed(1))+'</td><td class="num">'+(avgNumber(s.adapterToolCalls)==null?'未采集':avgNumber(s.adapterToolCalls).toFixed(1))+'</td></tr>';}).join('');
-var note=hasTokens?'平均Token 表示“单个完整任务端到端”的 token 总量，来自每条详情中的 token_usage / usage 字段；平均LLM调用次数只使用框架真实上报的 token_usage.api_calls / request_count，不再用工具调用次数做代理。OpenSquilla 若路由到 flash/c0，会计入小模型Token，不计入大模型Token。':'本次报告的 token_usage 字段为空，说明 runner 尚未采集到模型 prompt/completion/total token；下表同时展示回复字符、耗时和工具调用数作为工程侧辅助观测。';
+var note=hasTokens?'平均Token 表示“单个完整任务端到端”的 token 总量，来自每条详情中的 token_usage / usage 字段；平均LLM调用次数只使用框架真实上报的 token_usage.api_calls / request_count，不再用工具调用次数做代理。OpenSquilla 若路由到 flash/c0，会计入小模型Token，不计入大模型Token；历史 OpenSquilla 样本若 response_chars 明显包含 CLI 日志，平均回复字符会改用回复预览长度兜底。':'本次报告的 token_usage 字段为空，说明 runner 尚未采集到模型 prompt/completion/total token；下表同时展示回复字符、耗时和工具调用数作为工程侧辅助观测。历史 OpenSquilla 样本若 response_chars 明显包含 CLI 日志，平均回复字符会改用回复预览长度兜底。';
 return '<div class="card"><h2>Token 用量与工程观测</h2><p class="reason">'+esc(note)+' 单条 case 可在“评分详情”展开后查看模型、路由和 token_usage。</p><table><thead><tr><th>框架</th><th>有效样本</th><th>Token样本</th><th>总Token</th><th>大模型Token</th><th>小模型Token</th><th>平均Token</th><th>平均LLM调用次数</th><th>单次LLM平均Token</th><th>平均Prompt</th><th>平均Completion</th><th>模型分布</th><th>平均回复字符</th><th>平均延迟ms</th><th>平均耗时s</th><th>平均工具调用</th><th>平均Adapter工具</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function invalidBucket(d){

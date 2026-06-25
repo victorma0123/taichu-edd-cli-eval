@@ -3429,10 +3429,25 @@ def decode_json(raw: str) -> Any:
     try:
         return json.loads(raw)
     except json.JSONDecodeError:
+        line_json = extract_line_json(raw)
+        if line_json is not None:
+            return line_json
         boundary_json = extract_boundary_json(raw)
         if boundary_json is not None:
             return boundary_json
         return raw
+
+
+def extract_line_json(raw: str) -> Any:
+    for line in reversed(raw.splitlines()):
+        candidate = line.strip()
+        if not candidate.startswith("{") or not candidate.endswith("}"):
+            continue
+        try:
+            return json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+    return None
 
 
 def extract_boundary_json(raw: str) -> Any:
