@@ -31,6 +31,8 @@ def trace_source_for(subject: str, adapter_loaded: bool) -> str:
     subject = subject.lower()
     if subject == "taichu":
         return "taichu_sse"
+    if subject == "taichu_cli":
+        return "taichu_cli_sdk_runner" if adapter_loaded else "taichu_cli_metadata_prompt"
     if subject == "hermes":
         return "hermes_plugin" if adapter_loaded else "hermes_metadata_prompt"
     if subject == "openclaw":

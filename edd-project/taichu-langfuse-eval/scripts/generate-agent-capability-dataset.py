@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 
-SUBJECTS = ("taichu", "openclaw", "hermes", "opensquilla")
+SUBJECTS = ("taichu", "taichu_cli", "openclaw", "hermes", "opensquilla")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -90,6 +90,15 @@ def build_case(
                 f"--taichu-device-profile {taichu_device_profile}",
             ]
         )
+    elif subject == "taichu_cli":
+        command_parts.extend(
+            [
+                "--taichu-cli-repo {taichu_repo}",
+                "--model-config {taichu_config}",
+                "--taichu-cli-plugin-mode both",
+                f"--taichu-device-profile {taichu_device_profile}",
+            ]
+        )
     elif subject == "openclaw":
         command_parts.extend(
             [
@@ -159,6 +168,7 @@ def build_case(
 def subject_adapter_timeout_seconds(subject: str) -> int:
     defaults = {
         "taichu": 45,
+        "taichu_cli": 240,
         "openclaw": 90,
         "hermes": 45,
         "opensquilla": 90,
@@ -173,6 +183,7 @@ def subject_adapter_timeout_seconds(subject: str) -> int:
 def subject_case_timeout_seconds(subject: str, adapter_timeout_seconds: int) -> int:
     defaults = {
         "taichu": max(adapter_timeout_seconds + 15, 60),
+        "taichu_cli": max(adapter_timeout_seconds + 60, 300),
         "openclaw": max(adapter_timeout_seconds + 30, 120),
         "hermes": max(adapter_timeout_seconds + 15, 60),
         "opensquilla": max(adapter_timeout_seconds + 30, 120),

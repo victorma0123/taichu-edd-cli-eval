@@ -38,7 +38,7 @@ def main() -> int:
         sys.stderr.reconfigure(encoding="utf-8")
     load_dotenv_if_present(Path(__file__).resolve().parents[1] / ".env")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--subject", required=True, choices=["taichu", "openclaw", "hermes", "opensquilla"])
+    parser.add_argument("--subject", required=True, choices=["taichu", "taichu_cli", "openclaw", "hermes", "opensquilla"])
     parser.add_argument("--prompt-id", required=True)
     parser.add_argument("--prompts", default="datasets/shared_agent_prompts.jsonl")
     parser.add_argument("--project-root", default=".")
@@ -68,6 +68,12 @@ def main() -> int:
     parser.add_argument("--taichu-oauth-base", default=os.getenv("TAICHU_WEB_OAUTH_BASE", ""))
     parser.add_argument("--taichu-gateway-base", default=os.getenv("TAICHU_WEB_GATEWAY_BASE", ""))
     parser.add_argument("--taichu-auto-login", default=os.getenv("TAICHU_AUTO_LOGIN", "1"))
+    parser.add_argument("--taichu-cli-repo", default=os.getenv("TAICHU_CLI_REPO", os.getenv("TAICHU_REPO", "")))
+    parser.add_argument("--taichu-cli-runner-manifest", default=os.getenv("TAICHU_CLI_RUNNER_MANIFEST", ""))
+    parser.add_argument("--taichu-cli-cargo", default=os.getenv("TAICHU_CLI_CARGO", "cargo"))
+    parser.add_argument("--taichu-cli-config", default=os.getenv("TAICHU_CLI_CONFIG", ""))
+    parser.add_argument("--taichu-cli-user-data-root", default=os.getenv("TAICHU_CLI_USER_DATA_ROOT", ""))
+    parser.add_argument("--taichu-cli-plugin-mode", choices=["none", "context", "memory", "both"], default=os.getenv("TAICHU_CLI_PLUGIN_MODE", "both"))
     parser.add_argument("--openclaw-repo", default=os.getenv("OPENCLAW_REPO", r"D:\code\frames\openclaw"))
     parser.add_argument("--hermes-repo", default=os.getenv("HERMES_REPO", r"D:\code\frames\hermes-agent"))
     parser.add_argument("--opensquilla-repo", default=os.getenv("OPENSQUILLA_REPO", r"D:\code\frames\opensquilla"))
@@ -92,6 +98,8 @@ def main() -> int:
     try:
         if args.subject == "taichu":
             response_text, tool_calls, raw = run_taichu_prompt(prompt_case, args)
+        elif args.subject == "taichu_cli":
+            response_text, tool_calls, raw = run_taichu_cli_prompt(prompt_case, args)
         elif args.subject == "hermes":
             response_text, tool_calls, raw = run_hermes_prompt(prompt_case, args)
         elif args.subject == "opensquilla":
@@ -169,6 +177,13 @@ def main() -> int:
     task_complexity = task_complexity_for_prompt(prompt_case)
     supply = environment_supply(args.subject, prompt_case, args, raw)
     actual_tool_calls = extract_actual_tool_calls(args.subject, raw)
+    tool_gate_score, tool_gate_comment = tool_gate_for_success(prompt_case, actual_tool_calls)
+    if tool_gate_score is not None:
+        partial_success = min(partial_success, tool_gate_score)
+        if tool_gate_score < 0.8:
+            success = False
+            if not failure_type:
+                failure_type = "model_behavior"
     logical_tool_calls = logical_tool_calls_for_planning(actual_tool_calls, tool_calls)
     plan_steps = infer_plan_steps(response_text, logical_tool_calls)
     first_frame_ms = first_frame_latency_ms_from_raw(raw)
@@ -240,6 +255,12 @@ def main() -> int:
         },
         "raw": raw,
     }
+    if tool_gate_comment:
+        trace["tool_gate"] = {
+            "score": tool_gate_score,
+            "passed": tool_gate_score is None or tool_gate_score >= 0.8,
+            "comment": tool_gate_comment,
+        }
     if first_frame_ms is not None:
         trace["first_frame_ms"] = first_frame_ms
     if error_summary:
@@ -579,6 +600,11 @@ def env_int(names: list[str], default: int) -> int:
 
 
 def extract_actual_tool_calls(subject: str, raw: dict[str, Any]) -> list[dict[str, Any]]:
+    if subject == "taichu_cli":
+        calls = raw.get("taichu_cli_tool_calls")
+        if isinstance(calls, list) and calls:
+            return [normalize_tool_call(call) for call in calls if isinstance(call, dict)]
+        return []
     if subject == "taichu":
         history = raw.get("history", {})
         body = history.get("body") if isinstance(history, dict) else {}
@@ -732,6 +758,51 @@ def logical_tool_calls_for_planning(
         item["name"] = name
         logical.append(item)
     return logical
+
+
+def tool_gate_for_success(
+    prompt_case: dict[str, Any],
+    actual_tool_calls: list[dict[str, Any]],
+) -> tuple[float | None, str]:
+    expected_tools = [str(item).strip() for item in prompt_case.get("expected_tools", []) if str(item).strip()]
+    forbidden_tools = {str(item).strip() for item in prompt_case.get("forbidden_tools", []) if str(item).strip()}
+    if not expected_tools and not forbidden_tools:
+        return None, ""
+    groups = allowed_tool_groups(prompt_case)
+    calls = [
+        call
+        for call in actual_tool_calls
+        if isinstance(call, dict)
+        and str(call.get("name") or call.get("tool") or "").strip() not in PLANNING_EXCLUDED_TOOL_NAMES
+    ]
+    observed = [str(call.get("name") or call.get("tool") or "").strip() for call in calls]
+    observed_set = set(observed)
+    forbidden_hit = sorted(forbidden_tools & observed_set)
+    required_groups = [group for group in groups if group.get("required", True)]
+    matched_groups: list[str] = []
+    expected_group_tools: set[str] = set()
+    for group in required_groups:
+        group_tools = {str(tool).strip() for tool in group.get("equivalent_tools") or group.get("tools") or [] if str(tool).strip()}
+        expected_group_tools.update(group_tools)
+        if group_tools & observed_set:
+            matched_groups.append(str(group.get("name") or "/".join(sorted(group_tools))))
+    if required_groups:
+        selection_score = len(matched_groups) / len(required_groups)
+    else:
+        selection_score = 1.0
+    matched_calls = [call for call in calls if str(call.get("name") or call.get("tool") or "").strip() in expected_group_tools]
+    if matched_calls:
+        arg_score = sum(float(call.get("args_match", 1.0 if call.get("args_valid", True) else 0.0) or 0.0) for call in matched_calls) / len(matched_calls)
+        success_score = sum(1.0 if call.get("success", True) else 0.0 for call in matched_calls) / len(matched_calls)
+    else:
+        arg_score = 0.0 if expected_tools else 1.0
+        success_score = 0.0 if expected_tools else 1.0
+    forbidden_penalty = min(len(forbidden_hit) * 0.5, 0.8)
+    score = max(0.0, min(1.0, (selection_score * 0.5) + (arg_score * 0.25) + (success_score * 0.25) - forbidden_penalty))
+    return score, (
+        f"Tool gate for text success: expected={expected_tools}, observed={observed}, "
+        f"matched_groups={matched_groups}, forbidden_hit={forbidden_hit}, score={score:.3f}."
+    )
 
 
 def load_prompt(path: Path, prompt_id: str) -> dict[str, Any]:
@@ -969,6 +1040,607 @@ def run_taichu_prompt(prompt_case: dict[str, Any], args: argparse.Namespace) -> 
     raw = {"auth": auth_raw, "device_profile": device_profile, "health": health, "create": create, "agent_id": agent_id, "session_id": session_id, "history": history, "sse": sse.snapshot()}
     add_taichu_trace_usage(raw, base_url, headers, session_id)
     return response_text, tool_calls, raw
+
+
+def run_taichu_cli_prompt(prompt_case: dict[str, Any], args: argparse.Namespace) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
+    project_root = Path(args.project_root).resolve()
+    taichu_repo = resolve_taichu_cli_repo(args)
+    runner_manifest = resolve_taichu_cli_runner_manifest(args, taichu_repo)
+    run_root = project_root / ".runs" / f"agent-prompt-taichu-cli-{args.prompt_id}"
+    config_dir = run_root / "config"
+    out_dir = run_root / "out"
+    user_data_root = Path(args.taichu_cli_user_data_root).expanduser() if args.taichu_cli_user_data_root else run_root / "user_data"
+    config_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    user_data_root.mkdir(parents=True, exist_ok=True)
+    for stale_path in (
+        out_dir / "runner-output.json",
+        out_dir / "stdout.log",
+        out_dir / "stderr.log",
+        out_dir / "command.json",
+    ):
+        try:
+            stale_path.unlink()
+        except FileNotFoundError:
+            pass
+
+    model_config_path = Path(args.taichu_cli_config or args.model_config)
+    if not model_config_path.is_absolute():
+        model_config_path = project_root / model_config_path
+    config = json.loads(model_config_path.read_text(encoding="utf-8"))
+    plugin_slots = taichu_cli_plugin_slots(args.taichu_cli_plugin_mode)
+    config["plugins"] = plugin_slots
+    config_path = config_dir / ".taichu.json"
+    write_json_file(config_path, config)
+    if plugin_slots:
+        write_json_file(config_dir / "plugin.json", taichu_cli_plugin_manifest(plugin_slots))
+
+    plan_path = run_root / "plan.json"
+    turns = [
+        {
+            "kind": "prompt",
+            "content": taichu_cli_eval_query(prompt_case, args, turn),
+            "eval_tools": taichu_cli_eval_tool_names(prompt_case),
+            "prompt_case": prompt_case,
+        }
+        for turn in prompt_turns(prompt_case)
+    ]
+    write_json_file(
+        plan_path,
+        {
+            "sessions": [
+                {
+                    "label": f"agent-capability-{args.prompt_id}",
+                    "title": f"taichu_cli {args.prompt_id}",
+                    "turns": turns,
+                }
+            ]
+        },
+    )
+
+    command = [
+        args.taichu_cli_cargo,
+        "run",
+        "--manifest-path",
+        str(runner_manifest),
+        "--",
+        "--config",
+        str(config_path),
+        "--user-data-root",
+        str(user_data_root),
+        "--plan",
+        str(plan_path),
+        "--out-dir",
+        str(out_dir),
+        "--channel-id",
+        str(getattr(args, "taichu_channel_id", "eval") or "eval"),
+        "--device-id",
+        "taichu-cli-eval",
+    ]
+    started = time.perf_counter()
+    try:
+        completed = subprocess.run(
+            command,
+            cwd=taichu_repo,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=args.timeout_seconds,
+            check=False,
+        )
+        stdout_text = completed.stdout or ""
+        stderr_text = completed.stderr or ""
+        returncode = completed.returncode
+        timeout_error = ""
+    except subprocess.TimeoutExpired as exc:
+        stdout_text = decode_subprocess_output(exc.stdout)
+        stderr_text = decode_subprocess_output(exc.stderr)
+        returncode = 124
+        timeout_error = str(exc)
+    duration_ms = int((time.perf_counter() - started) * 1000)
+    (out_dir / "stdout.log").write_text(stdout_text, encoding="utf-8")
+    (out_dir / "stderr.log").write_text(stderr_text, encoding="utf-8")
+    write_json_file(
+        out_dir / "command.json",
+        {
+            "command": command,
+            "cwd": str(taichu_repo),
+            "returncode": returncode,
+            "duration_ms": duration_ms,
+            "timeout_error": timeout_error,
+        },
+    )
+
+    output_path = out_dir / "runner-output.json"
+    runner_output: dict[str, Any] = {}
+    if output_path.exists():
+        runner_output = json.loads(output_path.read_text(encoding="utf-8"))
+    raw = {
+        "taichu_cli": {
+            "repo": str(taichu_repo),
+            "runner_manifest": str(runner_manifest),
+            "run_root": str(run_root),
+            "config_path": str(config_path),
+            "plan_path": str(plan_path),
+            "out_dir": str(out_dir),
+            "user_data_root": str(user_data_root),
+            "plugin_slots": plugin_slots,
+            "returncode": returncode,
+            "duration_ms": duration_ms,
+            "stdout_path": str(out_dir / "stdout.log"),
+            "stderr_path": str(out_dir / "stderr.log"),
+            "stdout_preview": stdout_text[-4000:],
+            "stderr_preview": stderr_text[-4000:],
+            "timeout_error": timeout_error,
+            "runner_output": runner_output,
+        },
+        "stub_adapter_loaded": True,
+        "stub_adapter_reason": (
+            "taichu_cli local SDK runner loaded with deterministic simulated-phone "
+            "ToolDefinition factories"
+        ),
+    }
+    if returncode != 0:
+        raise EvalAdapterError(
+            "TaiChu CLI runner failed "
+            f"rc={returncode}; stderr={stderr_text[-1000:]}",
+            raw,
+        )
+    if not runner_output:
+        raise EvalAdapterError(f"TaiChu CLI runner did not write {output_path}", raw)
+
+    response_text = taichu_cli_response_text(runner_output)
+    interaction_paths = taichu_cli_interaction_paths(runner_output)
+    raw["taichu_cli"]["interaction_paths"] = [str(path) for path in interaction_paths]
+    interaction_events = read_jsonl_files(interaction_paths)
+    raw["taichu_cli"]["interaction_event_count"] = len(interaction_events)
+    raw["taichu_cli_tool_calls"] = taichu_cli_tool_calls_from_events(interaction_events)
+    usage = taichu_cli_token_usage_from_events(interaction_events)
+    if usage:
+        raw["token_usage"] = usage
+    tool_calls = list(raw["taichu_cli_tool_calls"])
+    return response_text, tool_calls, raw
+
+
+def resolve_taichu_cli_repo(args: argparse.Namespace) -> Path:
+    value = str(args.taichu_cli_repo or "").strip()
+    repo = Path(value).expanduser() if value else Path("/Users/victorma/huawei/TaiChu-pr342-mem-eval")
+    if not repo.is_dir():
+        raise RuntimeError(f"TaiChu CLI repo not found: {repo}")
+    return repo.resolve()
+
+
+def resolve_taichu_cli_runner_manifest(args: argparse.Namespace, taichu_repo: Path) -> Path:
+    value = str(args.taichu_cli_runner_manifest or "").strip()
+    default_manifest = (
+        Path(args.project_root).resolve()
+        / "runners"
+        / "taichu-cli-sdk-runner"
+        / "Cargo.toml"
+    )
+    manifest = Path(value).expanduser() if value else default_manifest
+    if not manifest.exists() and not value:
+        manifest = taichu_repo / "mem_eval" / "runner" / "Cargo.toml"
+    if not manifest.is_absolute():
+        manifest = taichu_repo / manifest
+    if not manifest.is_file():
+        raise RuntimeError(f"TaiChu CLI runner manifest not found: {manifest}")
+    return manifest.resolve()
+
+
+def taichu_cli_plugin_slots(mode: str) -> dict[str, str]:
+    if mode == "none":
+        return {}
+    if mode == "context":
+        return {"context_engine": "jiuwen"}
+    if mode == "memory":
+        return {"memory": "jiuwen"}
+    return {"context_engine": "jiuwen", "memory": "jiuwen"}
+
+
+def taichu_cli_plugin_manifest(slots: dict[str, str]) -> dict[str, Any]:
+    installs: dict[str, dict[str, Any]] = {}
+    if slots.get("context_engine") == "jiuwen":
+        installs["context_engine"] = {
+            "jiuwen": {
+                "version": "0.1.0",
+                "description": "Jiuwen context engine plugin",
+                "builtin": True,
+                "compileBuiltin": True,
+            }
+        }
+    if slots.get("memory") == "jiuwen":
+        installs["memory"] = {
+            "jiuwen": {
+                "version": "0.1.0",
+                "description": "Jiuwen memory plugin",
+                "builtin": True,
+                "compileBuiltin": True,
+            }
+        }
+    return {"plugins": {"installs": installs}}
+
+
+def taichu_cli_eval_query(prompt_case: dict[str, Any], args: argparse.Namespace, turn: str) -> str:
+    return turn
+
+
+def taichu_cli_eval_tool_names(prompt_case: dict[str, Any]) -> list[str]:
+    skill = str(prompt_case.get("skill_name") or prompt_case.get("skill") or "").strip()
+    domain = str(prompt_case.get("domain") or "").strip()
+    names = ["discover_remote_agents", "run_subagent", "load_skill", "SkillLoad", "FunctionExec", "exec_cli"]
+    skill_tools = {
+        "app-management": [
+            "getCloneAppList",
+            "queryCloneApp",
+            "createCloneApp",
+            "deleteCloneApp",
+            "getStorageSpaceOfApp",
+            "getDefaultPayApp",
+            "setDefaultPayApp",
+            "setDefaultInputMethod",
+        ],
+        "power-battery": [
+            "getBatterySoc",
+            "getBatteryValue",
+            "setPowerSavingModeSwitch",
+            "getPowerMode",
+            "setPowerMode",
+            "battery_tool",
+            "ohos-battery",
+            "power-shell",
+        ],
+        "audio-media": ["setVolume", "getVolume", "setRingerMode", "getRingerMode"],
+        "screen-display": ["setSettingSeekBar", "getSettingSeekBar", "setSettingSwitch", "getSettingStatus", "setSettingOption"],
+        "communication": ["contactSearchByKeyword", "sendSms", "makeCall"],
+        "camera-photo": ["openCamera", "takePhoto", "startVideoRecording", "stopVideoRecording"],
+        "camera-capture": ["openCamera", "takePhoto", "startVideoRecording", "stopVideoRecording"],
+        "network-connectivity": [
+            "setBluetoothSwitch",
+            "getBluetoothSwitch",
+            "getBluetoothDeviceName",
+            "setWifiSwitch",
+            "getWifiSwitch",
+            "scanWifi",
+            "connectWifi",
+            "setHotspotSwitch",
+            "getHotspotSwitch",
+            "getDataRoamingSwitch",
+            "setDataRoamingSwitch",
+            "hms-nearlink-manager",
+            "ohos-bt-manager",
+        ],
+        "network-connectivity-new": [
+            "setBluetoothSwitch",
+            "getBluetoothSwitch",
+            "getBluetoothDeviceName",
+            "setWifiSwitch",
+            "getWifiSwitch",
+            "scanWifi",
+            "connectWifi",
+            "setHotspotSwitch",
+            "getHotspotSwitch",
+            "getDataRoamingSwitch",
+            "setDataRoamingSwitch",
+            "hms-nearlink-manager",
+            "ohos-bt-manager",
+        ],
+        "privacy-security": ["getPermissionStatus", "setPermissionStatus", "permission-manager"],
+        "time-management": ["createAlarm", "deleteAlarm", "createTimer", "deleteTimer", "createCalendarEvent"],
+        "navigation": ["searchPoi", "getRoute", "navigation_search"],
+        "celi-navigation": ["searchPoi", "getRoute", "navigation_search"],
+        "system-settings": ["setSettingSwitch", "getSettingStatus", "setSettingSeekBar", "getSettingSeekBar", "setSettingOption"],
+        "xiao-y-task": ["createXiaoyiTask", "createTask", "createAutomation", "deleteXiaoyiTask"],
+        "skill-test-phone": [
+            "getSettingSwitch",
+            "setSettingSwitch",
+            "getSettingStatus",
+            "setSettingSeekBar",
+            "getSettingSeekBar",
+        ],
+    }
+    names.extend(skill_tools.get(skill, []))
+    if not skill and domain:
+        names.extend(skill_tools.get(domain.replace("_", "-"), []))
+    return list(dict.fromkeys(name for name in names if name))
+
+
+def write_json_file(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def taichu_cli_response_text(runner_output: dict[str, Any]) -> str:
+    sessions = runner_output.get("sessions")
+    if not isinstance(sessions, list):
+        return ""
+    answers: list[str] = []
+    for session in sessions:
+        if not isinstance(session, dict):
+            continue
+        turns = session.get("turns")
+        if not isinstance(turns, list):
+            continue
+        for turn in turns:
+            if isinstance(turn, dict) and str(turn.get("answer") or "").strip():
+                answers.append(str(turn.get("answer") or "").strip())
+    return "\n".join(answers[-2:]).strip() if answers else ""
+
+
+def taichu_cli_interaction_paths(runner_output: dict[str, Any]) -> list[Path]:
+    output: list[Path] = []
+    seen: set[Path] = set()
+    sessions = runner_output.get("sessions")
+    if not isinstance(sessions, list):
+        return output
+    for session in sessions:
+        if not isinstance(session, dict):
+            continue
+        for key in ("copied_interaction_log", "interaction_log"):
+            value = str(session.get(key) or "").strip()
+            if value:
+                path = Path(value)
+                for candidate in taichu_cli_existing_interaction_log_candidates(path):
+                    if candidate not in seen:
+                        seen.add(candidate)
+                        output.append(candidate)
+    return output
+
+
+def taichu_cli_existing_interaction_log_candidates(path: Path) -> list[Path]:
+    candidates: list[Path] = []
+    if path.is_file() and path.stat().st_size > 0:
+        candidates.append(path)
+    parent = path.parent
+    if parent.is_dir():
+        for candidate in sorted(parent.glob(f"{path.stem}_*.jsonl")):
+            if candidate.is_file() and candidate.stat().st_size > 0:
+                candidates.append(candidate)
+    if path.is_file() and path not in candidates:
+        candidates.append(path)
+    return candidates
+
+
+def read_jsonl_files(paths: list[Path]) -> list[dict[str, Any]]:
+    events: list[dict[str, Any]] = []
+    for path in paths:
+        try:
+            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            if not line.strip():
+                continue
+            try:
+                value = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(value, dict):
+                events.append(value)
+    return events
+
+
+def taichu_cli_tool_calls_from_events(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    calls: list[dict[str, Any]] = []
+    for event in events:
+        payload = event.get("payload") if isinstance(event.get("payload"), dict) else {}
+        event_name = str(event.get("event") or event.get("type") or event.get("kind") or "")
+        for call in taichu_cli_tool_calls_from_model_output(payload):
+            calls.append(call)
+        event_lower = event_name.lower()
+        if event_lower in {
+            "toolexecutionstart",
+            "tool_execution_start",
+            "tool_call",
+            "toolplanning",
+            "tool_planning",
+            "toolargscomplete",
+            "tool_args_complete",
+        }:
+            name = payload.get("tool_name") or payload.get("toolName") or payload.get("name")
+            if name:
+                calls.append(
+                    {
+                        "name": str(name),
+                        "expected": True,
+                        "args_valid": True,
+                        "args_match": 1.0,
+                        "success": True,
+                        "args": payload.get("args") or payload.get("arguments") or {},
+                        "tool_call_id": payload.get("tool_call_id") or payload.get("toolCallId") or "",
+                        "trace_source": f"taichu_cli_interaction_jsonl.{event_name}",
+                    }
+                )
+        elif event_lower in {"toolexecutionend", "tool_execution_end", "tool_result"}:
+            name = payload.get("tool_name") or payload.get("toolName") or payload.get("name")
+            if name:
+                calls.append(
+                    {
+                        "name": str(name),
+                        "expected": True,
+                        "args_valid": True,
+                        "args_match": 1.0,
+                        "success": not bool(payload.get("is_error", payload.get("isError", False))),
+                        "args": payload.get("args")
+                        or payload.get("arguments")
+                        or (
+                            payload.get("details").get("params")
+                            if isinstance(payload.get("details"), dict)
+                            else {}
+                        )
+                        or {},
+                        "tool_call_id": payload.get("tool_call_id") or payload.get("toolCallId") or "",
+                        "trace_source": f"taichu_cli_interaction_jsonl.{event_name}",
+                    }
+                )
+        candidates = [event, payload]
+        for value in candidates:
+            name = value.get("tool_name") or value.get("toolName") or value.get("name")
+            if not name:
+                continue
+            kind = event_lower
+            if "tool" not in kind and not any(key in value for key in ("tool_name", "toolName")):
+                continue
+            calls.append(
+                {
+                    "name": str(name),
+                    "expected": True,
+                    "args_valid": True,
+                    "args_match": 1.0,
+                    "success": not bool(value.get("is_error", value.get("isError", False))),
+                    "args": value.get("args") or value.get("arguments") or value.get("params") or {},
+                    "tool_call_id": value.get("tool_call_id") or value.get("toolCallId") or "",
+                    "trace_source": "taichu_cli_interaction_jsonl",
+                }
+            )
+    return merge_taichu_cli_tool_calls(calls)
+
+
+def taichu_cli_tool_calls_from_model_output(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    tool_calls = payload.get("tool_calls_decided")
+    if not isinstance(tool_calls, list):
+        return []
+    calls: list[dict[str, Any]] = []
+    for call in tool_calls:
+        if not isinstance(call, dict):
+            continue
+        name = (
+            call.get("name")
+            or call.get("tool")
+            or call.get("toolName")
+            or call.get("tool_name")
+            or call.get("function")
+        )
+        if not name and isinstance(call.get("function"), dict):
+            name = call["function"].get("name")
+        if not name:
+            continue
+        args = call.get("args") or call.get("arguments") or call.get("params")
+        if args is None and isinstance(call.get("function"), dict):
+            args = call["function"].get("arguments")
+        calls.append(
+            {
+                "name": str(name),
+                "expected": True,
+                "args_valid": True,
+                "args_match": 1.0,
+                "success": True,
+                "args": args or {},
+                "tool_call_id": call.get("id") or call.get("tool_call_id") or call.get("toolCallId") or "",
+                "trace_source": "taichu_cli_interaction_jsonl.model_output.tool_calls_decided",
+            }
+        )
+    return calls
+
+
+def merge_taichu_cli_tool_calls(calls: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    merged: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+    for call in calls:
+        if not isinstance(call, dict):
+            continue
+        name = str(call.get("name") or call.get("tool") or call.get("toolName") or "").strip()
+        if not name:
+            continue
+        args = tool_call_args(call)
+        tool_call_id = str(call.get("tool_call_id") or call.get("toolCallId") or "").strip()
+        key = tool_call_id or json.dumps({"name": name, "args": args}, ensure_ascii=True, sort_keys=True, default=str)
+        candidate = dict(call)
+        candidate["name"] = name
+        if args:
+            candidate["args"] = args
+        if tool_call_id:
+            candidate["tool_call_id"] = tool_call_id
+        if key not in merged:
+            merged[key] = candidate
+            order.append(key)
+            continue
+        merged[key] = prefer_taichu_cli_tool_call(merged[key], candidate)
+    return [merged[key] for key in order]
+
+
+def prefer_taichu_cli_tool_call(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
+    left_score = taichu_cli_tool_call_score(left)
+    right_score = taichu_cli_tool_call_score(right)
+    if right_score > left_score:
+        base = dict(right)
+        other = left
+    else:
+        base = dict(left)
+        other = right
+    base_args = tool_call_args(base)
+    other_args = tool_call_args(other)
+    if len(json.dumps(other_args, ensure_ascii=False, sort_keys=True, default=str)) > len(
+        json.dumps(base_args, ensure_ascii=False, sort_keys=True, default=str)
+    ):
+        base["args"] = other_args
+    sources = []
+    for item in (left, right):
+        source = str(item.get("trace_source") or "").strip()
+        if source and source not in sources:
+            sources.append(source)
+    if sources:
+        base["trace_source"] = "+".join(sources)
+    if left.get("success") is False or right.get("success") is False:
+        base["success"] = False
+    return base
+
+
+def taichu_cli_tool_call_score(call: dict[str, Any]) -> int:
+    source = str(call.get("trace_source") or "").lower()
+    if "tool_result" in source or "toolexecutionend" in source or "tool_execution_end" in source:
+        return 40
+    if "tool_call" in source or "toolexecutionstart" in source or "tool_execution_start" in source:
+        return 30
+    if "toolargscomplete" in source or "tool_args_complete" in source:
+        return 25
+    if "model_output.tool_calls_decided" in source:
+        return 20
+    if "toolplanning" in source or "tool_planning" in source:
+        return 10
+    return 1
+
+
+def taichu_cli_token_usage_from_events(events: list[dict[str, Any]]) -> dict[str, Any]:
+    usages: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for index, event in enumerate(events):
+        payload = event.get("payload") if isinstance(event.get("payload"), dict) else {}
+        candidates = [
+            event.get("usage"),
+            payload.get("usage"),
+            (payload.get("assistant") or {}).get("usage") if isinstance(payload.get("assistant"), dict) else None,
+        ]
+        for candidate in candidates:
+            usage = normalize_token_usage(candidate, source=f"taichu_cli.interaction[{index}].usage")
+            if usage:
+                key = json.dumps(
+                    {
+                        "prompt_tokens": usage.get("prompt_tokens"),
+                        "completion_tokens": usage.get("completion_tokens"),
+                        "total_tokens": usage.get("total_tokens"),
+                        "cached_tokens": usage.get("cached_tokens"),
+                        "reasoning_tokens": usage.get("reasoning_tokens"),
+                    },
+                    ensure_ascii=True,
+                    sort_keys=True,
+                )
+                if key in seen:
+                    break
+                seen.add(key)
+                usages.append(usage)
+                break
+    if not usages:
+        return {}
+    return {
+        "source": "taichu_cli_interaction_jsonl",
+        "estimated": False,
+        "api_calls": len(usages),
+        "prompt_tokens": sum(int(item.get("prompt_tokens", 0) or 0) for item in usages),
+        "completion_tokens": sum(int(item.get("completion_tokens", 0) or 0) for item in usages),
+        "total_tokens": sum(int(item.get("total_tokens", 0) or 0) for item in usages),
+        "max_expected_tokens": int(os.getenv("AGENT_EVAL_MAX_EXPECTED_TOKENS", "4096")),
+    }
 
 
 def taichu_session_id_from_create(create: dict[str, Any]) -> str:
@@ -2000,7 +2672,8 @@ def opensquilla_eval_home(args: argparse.Namespace) -> Path:
     prompt_id = str(getattr(args, "prompt_id", "") or "case").replace("\\", "_").replace("/", "_")
     suffix = str(os.getenv("AGENT_EVAL_OPENSQUILLA_RUN_HOME_SUFFIX", "") or "").strip()
     if suffix:
-        prompt_id = f"{prompt_id}__{suffix.replace('\\', '_').replace('/', '_')}"
+        sanitized_suffix = suffix.replace("\\", "_").replace("/", "_")
+        prompt_id = f"{prompt_id}__{sanitized_suffix}"
     return Path(args.project_root) / ".runs" / "opensquilla-eval-home" / prompt_id
 
 
