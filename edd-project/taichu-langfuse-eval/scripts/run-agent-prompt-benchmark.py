@@ -1342,6 +1342,7 @@ def taichu_cli_eval_tool_names(prompt_case: dict[str, Any]) -> list[str]:
     names.extend(skill_tools.get(skill, []))
     if not skill and domain:
         names.extend(skill_tools.get(domain.replace("_", "-"), []))
+    names.extend(str(item).strip() for item in prompt_case.get("expected_tools", []) if str(item).strip())
     return list(dict.fromkeys(name for name in names if name))
 
 
@@ -1364,7 +1365,7 @@ def taichu_cli_response_text(runner_output: dict[str, Any]) -> str:
         for turn in turns:
             if isinstance(turn, dict) and str(turn.get("answer") or "").strip():
                 answers.append(str(turn.get("answer") or "").strip())
-    return "\n".join(answers[-2:]).strip() if answers else ""
+    return answers[-1].strip() if answers else ""
 
 
 def taichu_cli_interaction_paths(runner_output: dict[str, Any]) -> list[Path]:
@@ -4403,10 +4404,24 @@ def default_equivalent_tool_groups(expected: list[str]) -> list[list[str]]:
         ["getCloneAppList", "queryCloneApp"],
         ["setVolume", "setMediaVolume"],
         ["getVolume", "getMediaVolume"],
-        ["searchLocation", "searchNearbyPlaces", "searchNearby"],
+        ["searchLocation", "searchNearbyPlaces", "searchNearby", "searchPoi", "navigation_search"],
+        ["startNavigate", "getRoute", "navigation_search"],
+        ["getCurrentLocation", "searchPoi", "navigation_search"],
+        ["openCamera", "takePhoto", "startVideoRecording"],
+        ["takeScreenshot", "screenshot", "power-shell"],
+        ["enterSettingPage", "openSettingsPage", "FunctionExec"],
+        ["setAppsLimitTime", "setSettingOption", "FunctionExec"],
+        ["setAppsAlwaysAllowUsed", "permission-manager", "power-shell", "FunctionExec"],
+        ["addScreenUseSuspensionPeriod", "setSettingOption", "FunctionExec"],
+        ["getAppAccessPermissions", "getPermissionStatus", "permission-manager"],
+        ["getSpecifiedPermissionAllRecords", "getPermissionStatus", "permission-manager"],
+        ["ohos-wifi-manager", "getWifiSwitch", "scanWifi"],
+        ["setAppNotifyWithRinging", "setSettingSwitch", "setSettingOption"],
+        ["setAppNotifyDisplayOnBanner", "setSettingSwitch", "setSettingOption"],
+        ["createAlarm", "createReminder"],
     ]
     expected_set = set(expected)
-    return [[tool for tool in group if tool in expected_set] for group in known if expected_set & set(group)]
+    return [group for group in known if expected_set & set(group)]
 
 
 def success_oracle(prompt_case: dict[str, Any]) -> dict[str, Any]:

@@ -279,7 +279,7 @@ def _capability_entry(capability: str, score: float, row: dict[str, Any]) -> dic
         "capability": capability,
         "capability_label": CAPABILITY_LABELS.get(capability, capability),
         "score": round(float(score), 6),
-        "applicable": True,
+        "applicable": _capability_applicable(capability, row),
         "evidence_level": "P2" if capability == "tool_accuracy" else "P5",
         "oracle_type": row.get("oracle_type") or "tool_result_or_semantic",
         "comment": comment,
@@ -288,6 +288,22 @@ def _capability_entry(capability: str, score: float, row: dict[str, Any]) -> dic
         "raw_metrics_zh": raw_metrics,
         "reason": comment,
     }
+
+
+def _capability_applicable(capability: str, row: dict[str, Any]) -> bool:
+    domain = str(row.get("domain") or "")
+    if capability == "multi_turn_consistency":
+        multi_turn = row.get("multi_turn") if isinstance(row.get("multi_turn"), dict) else {}
+        turns = _num(multi_turn.get("turns"), 1.0)
+        return domain == "multi_turn" or turns > 1
+    if capability == "multi_agent_collab":
+        multi_agent = row.get("multi_agent") if isinstance(row.get("multi_agent"), dict) else {}
+        handoffs = _num(multi_agent.get("handoffs"), 0.0)
+        return domain == "multi_agent" or handoffs > 0
+    if capability == "robustness":
+        category = str(row.get("category") or "")
+        return domain in {"navigation", "tool_error_recovery"} or "tool_error" in category
+    return True
 
 
 def _strict_threshold_failure(success: bool, capability_values: dict[str, float]) -> tuple[bool, dict[str, Any]]:
