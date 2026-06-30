@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 use std::fs;
 use std::future::Future;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::pin::Pin;
 use std::sync::{Arc, RwLock};
@@ -32,6 +33,8 @@ struct Args {
     channel_id: String,
     #[arg(long, default_value = "local-bench")]
     device_id: String,
+    #[arg(long, default_value = "phone")]
+    bench_mode: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -298,7 +301,7 @@ fn build_runtime(
         toollery_manuals_dir: None,
         history_mode: taichu_core_sdk::HistoryStoreMode::default(),
     }))
-    .add_tool_factories(eval_simphone_tool_factories(plan, prompt_cases));
+    .add_tool_factories(eval_tool_factories(args, plan, prompt_cases));
 
     let plugin_paths = plugin_paths(&args.config, config)?;
     if config.plugins.is_empty() || plugin_paths.is_empty() {
@@ -313,6 +316,18 @@ fn build_runtime(
         plugin_paths, config.plugins
     );
     Ok(runtime.with_plugins(plugin_paths, config.plugins.clone()))
+}
+
+fn eval_tool_factories(
+    args: &Args,
+    plan: &EvalPlan,
+    prompt_cases: Arc<RwLock<HashMap<String, serde_json::Value>>>,
+) -> Vec<ToolFactory> {
+    let mut factories = eval_simphone_tool_factories(plan, prompt_cases.clone());
+    if args.bench_mode == "pinchbench_workspace" {
+        factories.extend(eval_workspace_tool_factories(prompt_cases));
+    }
+    factories
 }
 
 fn eval_simphone_tool_factories(
@@ -436,6 +451,23 @@ impl ToolDefinition for EvalSimPhoneTool {
                 params = %params,
                 "eval simulated-phone tool invoked"
             );
+            if prompt_case.get("workspace_root").is_some() {
+                if let Some(text) = eval_workspace_command_text(&tool_name, &params, &prompt_case)? {
+                    return Ok(AgentToolResult {
+                        content: vec![ToolResultContentBlock::Text(TextContent {
+                            text,
+                            text_signature: None,
+                        })],
+                        details: serde_json::json!({
+                            "evalProfile": "pinchbench_workspace",
+                            "tool": tool_name,
+                            "params": params,
+                            "ok": true,
+                            "note": "FunctionExec workspace command routed to sandbox workspace."
+                        }),
+                    });
+                }
+            }
             let text = eval_simphone_tool_text(&tool_name, &params, &prompt_case);
             Ok(AgentToolResult {
                 content: vec![ToolResultContentBlock::Text(TextContent {
@@ -452,6 +484,401 @@ impl ToolDefinition for EvalSimPhoneTool {
             })
         })
     }
+}
+
+fn eval_workspace_command_text(
+    tool_name: &str,
+    params: &serde_json::Value,
+    prompt_case: &serde_json::Value,
+) -> Result<Option<String>, SessionError> {
+    let command = param_string(params, &["command", "functionName", "function_name", "name"])
+        .unwrap_or_else(|| tool_name.to_string());
+    let command = command.trim();
+    let args = params.get("arguments").unwrap_or(params);
+    let normalized = match command {
+        "write_file" | "write" => "write",
+        "read_file" | "read" => "read",
+        "edit_file" | "edit" => "edit",
+        "list_files" | "ls" => "ls",
+        "search_files" | "grep" => "grep",
+        _ => return Ok(None),
+    };
+    let text = match normalized {
+        "read" => {
+            let path = resolve_workspace_path_from_prompt_case(prompt_case, args)?;
+            fs::read_to_string(&path).map_err(|error| {
+                SessionError::Tool(format!("read {}: {error}", path.display()))
+            })?
+        }
+        "write" => {
+            let path = resolve_workspace_path_from_prompt_case(prompt_case, args)?;
+            let content = param_string(args, &["content", "text"]).unwrap_or_default();
+            fs::write(&path, content).map_err(|error| {
+                SessionError::Tool(format!("write {}: {error}", path.display()))
+            })?;
+            format!("wrote {}", workspace_relative_path(prompt_case, &path))
+        }
+        "edit" => {
+            let path = resolve_workspace_path_from_prompt_case(prompt_case, args)?;
+            let old_text = param_string(args, &["old_text", "oldText"])
+                .ok_or_else(|| SessionError::Tool("edit requires old_text".to_string()))?;
+            let new_text = param_string(args, &["new_text", "newText"])
+                .ok_or_else(|| SessionError::Tool("edit requires new_text".to_string()))?;
+            let content = fs::read_to_string(&path).map_err(|error| {
+                SessionError::Tool(format!("read {}: {error}", path.display()))
+            })?;
+            let count = content.matches(&old_text).count();
+            if count != 1 {
+                return Err(SessionError::Tool(format!(
+                    "old_text must match exactly once, matched {count}"
+                )));
+            }
+            fs::write(&path, content.replace(&old_text, &new_text)).map_err(|error| {
+                SessionError::Tool(format!("edit {}: {error}", path.display()))
+            })?;
+            format!("edited {}", workspace_relative_path(prompt_case, &path))
+        }
+        "ls" => {
+            let path = resolve_workspace_path_from_prompt_case(prompt_case, args)?;
+            let mut entries = Vec::new();
+            for entry in fs::read_dir(&path).map_err(|error| {
+                SessionError::Tool(format!("ls {}: {error}", path.display()))
+            })? {
+                let entry = entry
+                    .map_err(|error| SessionError::Tool(format!("ls entry: {error}")))?;
+                entries.push(entry.file_name().to_string_lossy().to_string());
+            }
+            entries.sort();
+            entries.join("\n")
+        }
+        "grep" => {
+            let path = resolve_workspace_path_from_prompt_case(prompt_case, args)?;
+            let pattern = param_string(args, &["pattern", "query"])
+                .ok_or_else(|| SessionError::Tool("grep requires pattern".to_string()))?;
+            let mut matches = Vec::new();
+            grep_workspace(&path, &pattern, &mut matches).map_err(|error| {
+                SessionError::Tool(format!("grep {}: {error}", path.display()))
+            })?;
+            matches.join("\n")
+        }
+        _ => return Ok(None),
+    };
+    Ok(Some(text))
+}
+
+fn workspace_root_from_prompt_case(prompt_case: &serde_json::Value) -> Result<PathBuf, SessionError> {
+    let root = prompt_case
+        .get("workspace_root")
+        .and_then(|value| value.as_str())
+        .ok_or_else(|| SessionError::Tool("missing pinchbench workspace_root".to_string()))?;
+    let root = PathBuf::from(root);
+    fs::create_dir_all(&root)
+        .map_err(|error| SessionError::Tool(format!("create workspace: {error}")))?;
+    root.canonicalize()
+        .map_err(|error| SessionError::Tool(format!("canonicalize workspace: {error}")))
+}
+
+fn resolve_workspace_path_from_prompt_case(
+    prompt_case: &serde_json::Value,
+    params: &serde_json::Value,
+) -> Result<PathBuf, SessionError> {
+    let root = workspace_root_from_prompt_case(prompt_case)?;
+    let raw_path = param_string(params, &["path", "file", "filename"])
+        .unwrap_or_else(|| ".".to_string());
+    let requested = PathBuf::from(raw_path.trim());
+    if requested.is_absolute() {
+        return Err(SessionError::Tool(
+            "absolute paths are not allowed in benchmark workspace".to_string(),
+        ));
+    }
+    let mut resolved = root.clone();
+    for component in requested.components() {
+        match component {
+            std::path::Component::Normal(part) => resolved.push(part),
+            std::path::Component::CurDir => {}
+            _ => {
+                return Err(SessionError::Tool(
+                    "path traversal is not allowed in benchmark workspace".to_string(),
+                ));
+            }
+        }
+    }
+    if let Some(parent) = resolved.parent() {
+        fs::create_dir_all(parent)
+            .map_err(|error| SessionError::Tool(format!("create parent: {error}")))?;
+    }
+    let check_path = if resolved.exists() {
+        resolved
+            .canonicalize()
+            .map_err(|error| SessionError::Tool(format!("canonicalize path: {error}")))?
+    } else {
+        resolved.clone()
+    };
+    if !check_path.starts_with(&root) {
+        return Err(SessionError::Tool(
+            "resolved path escapes benchmark workspace".to_string(),
+        ));
+    }
+    Ok(resolved)
+}
+
+fn workspace_relative_path(prompt_case: &serde_json::Value, path: &Path) -> String {
+    workspace_root_from_prompt_case(prompt_case)
+        .ok()
+        .and_then(|root| path.strip_prefix(root).ok().map(|item| item.display().to_string()))
+        .unwrap_or_else(|| path.display().to_string())
+}
+
+fn eval_workspace_tool_factories(
+    prompt_cases: Arc<RwLock<HashMap<String, serde_json::Value>>>,
+) -> Vec<ToolFactory> {
+    ["read", "write", "edit", "ls", "grep"]
+        .into_iter()
+        .map(|name| {
+            let prompt_cases = prompt_cases.clone();
+            let name = name.to_string();
+            Arc::new(move |_ctx: &ToolBuildContext<'_>| {
+                Ok(Box::new(EvalWorkspaceTool::new(
+                    name.clone(),
+                    prompt_cases.clone(),
+                )) as Box<dyn ToolDefinition>)
+            }) as ToolFactory
+        })
+        .collect()
+}
+
+struct EvalWorkspaceTool {
+    name: String,
+    description: String,
+    parameters: serde_json::Value,
+    prompt_cases: Arc<RwLock<HashMap<String, serde_json::Value>>>,
+}
+
+impl EvalWorkspaceTool {
+    fn new(
+        name: String,
+        prompt_cases: Arc<RwLock<HashMap<String, serde_json::Value>>>,
+    ) -> Self {
+        let description = match name.as_str() {
+            "read" => "Read a file inside the benchmark sandbox workspace.",
+            "write" => "Write a file inside the benchmark sandbox workspace.",
+            "edit" => "Edit a file inside the benchmark sandbox workspace by exact replacement.",
+            "ls" => "List files inside the benchmark sandbox workspace.",
+            "grep" => "Search text inside files in the benchmark sandbox workspace.",
+            _ => "Benchmark sandbox workspace tool.",
+        };
+        Self {
+            name,
+            description: description.to_string(),
+            parameters: serde_json::json!({
+                "type": "object",
+                "properties": {
+                    "path": {"type": "string"},
+                    "content": {"type": "string"},
+                    "old_text": {"type": "string"},
+                    "new_text": {"type": "string"},
+                    "pattern": {"type": "string"},
+                    "query": {"type": "string"}
+                },
+                "additionalProperties": true
+            }),
+            prompt_cases,
+        }
+    }
+
+    fn workspace_root(&self, session_id: &str) -> Result<PathBuf, SessionError> {
+        let prompt_case = self
+            .prompt_cases
+            .read()
+            .ok()
+            .and_then(|cases| cases.get(session_id).cloned())
+            .unwrap_or(serde_json::Value::Null);
+        let root = prompt_case
+            .get("workspace_root")
+            .and_then(|value| value.as_str())
+            .ok_or_else(|| SessionError::Tool("missing pinchbench workspace_root".to_string()))?;
+        let root = PathBuf::from(root);
+        fs::create_dir_all(&root)
+            .map_err(|error| SessionError::Tool(format!("create workspace: {error}")))?;
+        root.canonicalize()
+            .map_err(|error| SessionError::Tool(format!("canonicalize workspace: {error}")))
+    }
+
+    fn resolve_path(&self, session_id: &str, params: &serde_json::Value) -> Result<PathBuf, SessionError> {
+        let root = self.workspace_root(session_id)?;
+        let raw_path = param_string(params, &["path", "file", "filename"])
+            .unwrap_or_else(|| ".".to_string());
+        let requested = PathBuf::from(raw_path.trim());
+        if requested.is_absolute() {
+            return Err(SessionError::Tool(
+                "absolute paths are not allowed in benchmark workspace".to_string(),
+            ));
+        }
+        let mut resolved = root.clone();
+        for component in requested.components() {
+            match component {
+                std::path::Component::Normal(part) => resolved.push(part),
+                std::path::Component::CurDir => {}
+                _ => {
+                    return Err(SessionError::Tool(
+                        "path traversal is not allowed in benchmark workspace".to_string(),
+                    ));
+                }
+            }
+        }
+        if let Some(parent) = resolved.parent() {
+            fs::create_dir_all(parent)
+                .map_err(|error| SessionError::Tool(format!("create parent: {error}")))?;
+        }
+        let check_path = if resolved.exists() {
+            resolved
+                .canonicalize()
+                .map_err(|error| SessionError::Tool(format!("canonicalize path: {error}")))?
+        } else {
+            resolved.clone()
+        };
+        if !check_path.starts_with(&root) {
+            return Err(SessionError::Tool(
+                "resolved path escapes benchmark workspace".to_string(),
+            ));
+        }
+        Ok(resolved)
+    }
+}
+
+impl ToolDefinition for EvalWorkspaceTool {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn label(&self) -> &str {
+        &self.name
+    }
+
+    fn description(&self) -> &str {
+        &self.description
+    }
+
+    fn parameters(&self) -> &serde_json::Value {
+        &self.parameters
+    }
+
+    fn execute(
+        &self,
+        tool_call_id: &str,
+        params: serde_json::Value,
+        _cancel: CancellationToken,
+        _on_update: Option<AgentToolUpdateCallback>,
+        ctx: &ToolExecutionContext,
+    ) -> Pin<Box<dyn Future<Output = Result<AgentToolResult, SessionError>> + Send + '_>> {
+        let session_id = ctx.session_id.clone();
+        let tool_name = self.name.clone();
+        let tool_call_id = tool_call_id.to_string();
+        Box::pin(async move {
+            tracing::info!(
+                target: "eval_workspace_tool",
+                tool_name = %tool_name,
+                session_id = %session_id,
+                tool_call_id = %tool_call_id,
+                params = %params,
+                "eval sandbox workspace tool invoked"
+            );
+            let text = match tool_name.as_str() {
+                "read" => {
+                    let path = self.resolve_path(&session_id, &params)?;
+                    fs::read_to_string(&path).map_err(|error| {
+                        SessionError::Tool(format!("read {}: {error}", path.display()))
+                    })?
+                }
+                "write" => {
+                    let path = self.resolve_path(&session_id, &params)?;
+                    let content = param_string(&params, &["content", "text"]).unwrap_or_default();
+                    let mut file = fs::File::create(&path).map_err(|error| {
+                        SessionError::Tool(format!("write {}: {error}", path.display()))
+                    })?;
+                    file.write_all(content.as_bytes()).map_err(|error| {
+                        SessionError::Tool(format!("write {}: {error}", path.display()))
+                    })?;
+                    format!("wrote {}", path.display())
+                }
+                "edit" => {
+                    let path = self.resolve_path(&session_id, &params)?;
+                    let old_text = param_string(&params, &["old_text", "oldText"])
+                        .ok_or_else(|| SessionError::Tool("edit requires old_text".to_string()))?;
+                    let new_text = param_string(&params, &["new_text", "newText"])
+                        .ok_or_else(|| SessionError::Tool("edit requires new_text".to_string()))?;
+                    let content = fs::read_to_string(&path).map_err(|error| {
+                        SessionError::Tool(format!("read {}: {error}", path.display()))
+                    })?;
+                    let count = content.matches(&old_text).count();
+                    if count != 1 {
+                        return Err(SessionError::Tool(format!(
+                            "old_text must match exactly once, matched {count}"
+                        )));
+                    }
+                    fs::write(&path, content.replace(&old_text, &new_text)).map_err(|error| {
+                        SessionError::Tool(format!("edit {}: {error}", path.display()))
+                    })?;
+                    format!("edited {}", path.display())
+                }
+                "ls" => {
+                    let path = self.resolve_path(&session_id, &params)?;
+                    let mut entries = Vec::new();
+                    for entry in fs::read_dir(&path).map_err(|error| {
+                        SessionError::Tool(format!("ls {}: {error}", path.display()))
+                    })? {
+                        let entry = entry.map_err(|error| {
+                            SessionError::Tool(format!("ls entry: {error}"))
+                        })?;
+                        entries.push(entry.file_name().to_string_lossy().to_string());
+                    }
+                    entries.sort();
+                    entries.join("\n")
+                }
+                "grep" => {
+                    let path = self.resolve_path(&session_id, &params)?;
+                    let pattern = param_string(&params, &["pattern", "query"])
+                        .ok_or_else(|| SessionError::Tool("grep requires pattern".to_string()))?;
+                    let mut matches = Vec::new();
+                    grep_workspace(&path, &pattern, &mut matches).map_err(|error| {
+                        SessionError::Tool(format!("grep {}: {error}", path.display()))
+                    })?;
+                    matches.join("\n")
+                }
+                _ => String::new(),
+            };
+            Ok(AgentToolResult {
+                content: vec![ToolResultContentBlock::Text(TextContent {
+                    text,
+                    text_signature: None,
+                })],
+                details: serde_json::json!({
+                    "evalProfile": "pinchbench_workspace",
+                    "tool": tool_name,
+                    "params": params,
+                    "ok": true,
+                    "note": "Sandbox workspace tool. File access is restricted to the case workspace."
+                }),
+            })
+        })
+    }
+}
+
+fn grep_workspace(path: &Path, pattern: &str, matches: &mut Vec<String>) -> std::io::Result<()> {
+    if path.is_file() {
+        let content = fs::read_to_string(path)?;
+        for (index, line) in content.lines().enumerate() {
+            if line.contains(pattern) {
+                matches.push(format!("{}:{}:{}", path.display(), index + 1, line));
+            }
+        }
+    } else if path.is_dir() {
+        for entry in fs::read_dir(path)? {
+            let entry = entry?;
+            grep_workspace(&entry.path(), pattern, matches)?;
+        }
+    }
+    Ok(())
 }
 
 fn eval_simphone_tool_text(
