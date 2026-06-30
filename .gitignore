@@ -1,1 +1,11 @@
 edd-project/taichu-auto-edd/worktrees/
+.DS_Store
+**/.DS_Store
+target/
+**/target/
+test_result/taichu-service-logs/
+
+# generated artifacts
+edd-project/taichu-auto-edd/cargo-target/
+edd-project/taichu-auto-edd/runs/
+*.log
