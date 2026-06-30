@@ -3,7 +3,7 @@
     {
       "name": "ali-bailian-openai",
       "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-      "api_key": "sk-a38c838e7bea4494b0baefdfb27cb85e",
+      "api_key": "sk-9e42a86caa844c14b6ed60215fd88df1",
       "models": ["qwen3.7-plus"]
     }
   ],

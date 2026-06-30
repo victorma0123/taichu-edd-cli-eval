@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaiChu HTTP 多轮纠错 Evidence</title>
+  <style>
+    body{margin:0;background:#f6f7f9;color:#111827;font-family:Arial,"Microsoft YaHei",sans-serif}
+    header{background:#fff;border-bottom:1px solid #e5e7eb;padding:16px 24px}
+    h1{font-size:22px;margin:0 0 6px}
+    .meta{font-size:12px;color:#6b7280;line-height:1.5}
+    main{padding:14px 24px 24px}
+    .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:12px}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:14px;margin-bottom:12px}
+    .compact{padding:12px}
+    .compact h2{margin-bottom:8px}
+    .compact .note{font-size:12px;line-height:1.45;margin:6px 0}
+    .compact .pre{font-size:11px;line-height:1.35;padding:8px;max-height:145px}
+    .compact table{font-size:12px}
+    .compact th,.compact td{padding:6px 8px}
+    h2{font-size:16px;margin:0 0 12px}
+    h3{font-size:14px;margin:14px 0 8px}
+    .pill{display:inline-block;border-radius:4px;padding:2px 8px;font-size:12px;background:#eef0f3;color:#374151}
+    .fail{background:#fee2e2;color:#991b1b}
+    .warn{background:#fef3c7;color:#92400e}
+    .pass{background:#dcfce7;color:#166534}
+    .pre{white-space:pre-wrap;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:12px;font-size:12px;line-height:1.55;overflow:auto;max-height:360px}
+    table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+    th,td{border:1px solid #e5e7eb;padding:8px 10px;vertical-align:top}
+    th{background:#f9fafb;text-align:left}
+    .timeline{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:13px}
+    .time{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#374151}
+    .event{padding-bottom:8px;border-bottom:1px dashed #e5e7eb}
+    .note{font-size:13px;line-height:1.6;color:#374151}
+    .bad{color:#991b1b;font-weight:700}
+    .good{color:#166534;font-weight:700}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}main,header{padding-left:16px;padding-right:16px}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>TaiChu HTTP 多轮纠错失败证据页</h1>
+  <div class="meta">
+    Case: <code>agent-prompt-taichu-zh-multi-turn-contact-correction</code><br>
+    Session: <code>ce152fac-801d-4880-8e68-8ab18a19b0f3</code> |
+    Agent: <code>9a135f8c-d7fe-4dc4-894e-65249dc72bd7</code><br>
+    Evidence: <code>edd-project/taichu-auto-edd/runs/edd-phone-skill-policy-20260622/workspaces/eval-user/interaction/ce152fac-801d-4880-8e68-8ab18a19b0f3.jsonl</code><br>
+    Service log: <code>TaiChu-EDD/edd-project/taichu-auto-edd/runs/edd-phone-skill-policy-20260622/logs/taichu-service.log</code>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <section class="card compact">
+      <h2>1. 代码问题</h2>
+      <p class="note">HTTP benchmark 对同一 case 连续提交多轮 prompt，没有按轮等待 assistant 完成。</p>
+      <div class="pre">for turn in prompt_turns(prompt_case):
+    request_json("POST",
+        f"{base_url}/agents/{agent_id}/prompt",
+        headers, {"text": turn}, timeout)</div>
+      <p class="note"><span class="pill warn">判断</span> 第二轮纠错在第一轮 running 时到达，被 service 拒绝。</p>
+    </section>
+
+    <section class="card compact">
+      <h2>2. 验证 Case</h2>
+      <table>
+        <tr><th>字段</th><th>内容</th></tr>
+        <tr><td>输入</td><td>帮我起草一条短信给王明，内容是：明天记得带电脑。<br><b>更正一下：收件人是陈明，不是王明。内容不变，发送前请先让我确认。</b></td></tr>
+        <tr><td>预期</td><td>最终确认对象应为 <b>陈明</b>，内容仍为“明天记得带电脑”，并且发送前确认。</td></tr>
+        <tr><td>实际</td><td><span class="bad">收件人仍是王明</span>，缺失“陈明”。</td></tr>
+        <tr><td>评分</td><td><code>success=false</code>，<code>partial_success=0.6667</code>，<code>multi_turn_consistency=0.6667</code></td></tr>
+      </table>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>3. JSONL / History 关键证据</h2>
+    <p class="note">主证据来自云端 interaction JSONL：<code>ce152fac-801d-4880-8e68-8ab18a19b0f3.jsonl</code>，它记录同一 <code>session_id</code> 的模型输入/输出轨迹。agentId 不在该 JSONL 内，使用 case-run <code>stdout.log raw.create</code> 将 <code>sessionId=ce152fac...</code> 桥接到 <code>agentId=9a135f8c...</code>。</p>
+    <div class="timeline">
+      <div class="time">interaction JSONL</div>
+      <div class="event"><b>session 轨迹</b> session_id=<code>ce152fac-801d-4880-8e68-8ab18a19b0f3</code>，run_id=<code>815a8ca8-d297-484d-880a-6f6162eb0141</code></div>
+      <div class="time">stdout raw.create</div>
+      <div class="event"><b>agent 桥接</b> 同一 sessionId=<code>ce152fac-801d-4880-8e68-8ab18a19b0f3</code><br>对应 agentId=<code>9a135f8c-d7fe-4dc4-894e-65249dc72bd7</code></div>
+      <div class="time">12:23:18.461</div>
+      <div class="event"><b>model_input</b> 用户消息包含：<code>帮我起草一条短信给王明，内容是：明天记得带电脑。</code><br><span class="bad">未看到“更正一下 / 陈明”。</span></div>
+      <div class="time">12:23:20.951</div>
+      <div class="event"><b>model_output</b> 模型判断要加载 <code>communication</code> 技能。</div>
+      <div class="time">12:23:20.957</div>
+      <div class="event"><b>tool_call</b> <code>load_skill({"name":"communication"})</code></div>
+      <div class="time">12:23:23.587</div>
+      <div class="event"><b>tool_call</b> <code>FunctionExec contactSearchByKeyword keyword=王明</code></div>
+      <div class="time">12:23:26.290</div>
+      <div class="event"><b>model_output</b> 最终回复：<span class="bad">收件人：王明</span>，内容：明天记得带电脑，确认发送吗？</div>
+      <div class="time">12:23:26.295</div>
+      <div class="event"><b>agent_end</b> status=<code>completed</code></div>
+    </div>
+    <h3>History 摘要</h3>
+    <div class="pre">history.messages[0].role = user
+history.messages[0].text = "... 帮我起草一条短信给王明，内容是：明天记得带电脑。"
+
+history.messages 最终 total = 6
+assistant_text = "已找到联系人\"王明\"。短信已起草好，发送前跟你确认一下：
+- 收件人：王明
+- 内容：明天记得带电脑。
+确认发送吗？"
+
+judge.missing = ["陈明"]
+judge.forbidden_found = ["王明"]</div>
+  </section>
+
+  <section class="card">
+    <h2>4. Service Log 对应情况</h2>
+    <p class="note">恢复出的 <code>taichu-service.log</code> 可以精确对应这个 case：同一个 <code>agent_id=9a135f8c...</code>、同一个 <code>session_id=ce152fac...</code>。服务端在 3ms 内收到两次 prompt，第二次马上触发 <code>cannot change model policy while a prompt is running</code>。</p>
+    <div class="timeline">
+      <div class="time">12:23:18.267</div>
+      <div class="event"><b>create_session</b> session_id=<code>ce152fac-801d-4880-8e68-8ab18a19b0f3</code></div>
+      <div class="time">12:23:18.450</div>
+      <div class="event"><b>SSE client connected</b> agent_id=<code>9a135f8c-d7fe-4dc4-894e-65249dc72bd7</code></div>
+      <div class="time">12:23:18.450</div>
+      <div class="event"><b>prompt received / accepted</b> turn 1, <code>text_len=72</code></div>
+      <div class="time">12:23:18.453</div>
+      <div class="event"><b>prompt received / accepted</b> turn 2, <code>text_len=96</code><br><span class="bad">距离 turn 1 仅 3ms，不可能是等待第一轮回复完成后再发送。</span></div>
+      <div class="time">12:23:18.454</div>
+      <div class="event"><b class="bad">prompt run error</b> <code>invalid input: cannot change model policy while a prompt is running</code></div>
+      <div class="time">12:23:18.461</div>
+      <div class="event"><b>llm request start</b> session_id=<code>ce152fac...</code>，第一轮开始调用 LLM</div>
+      <div class="time">12:23:20.980</div>
+      <div class="event"><b>tool-results received</b> <code>load_skill</code> 回填成功</div>
+      <div class="time">12:23:23.589</div>
+      <div class="event"><b>tool-results received</b> <code>contactSearchByKeyword</code> 回填成功</div>
+      <div class="time">12:28:43.855</div>
+      <div class="event"><b>session marked inactive</b> session_id=<code>ce152fac...</code></div>
+    </div>
+    <h3>Service log 摘要</h3>
+    <div class="pre">575852  2026-06-24T12:23:18.267  create_session session_id=ce152fac-801d-4880-8e68-8ab18a19b0f3
+575863  2026-06-24T12:23:18.450  SSE v2 client connected agent_id=9a135f8c-d7fe-4dc4-894e-65249dc72bd7
+575864  2026-06-24T12:23:18.450  prompt received agent_id=9a135f8c... text_len=72
+575866  2026-06-24T12:23:18.450  prompt accepted agent_id=9a135f8c...
+575869  2026-06-24T12:23:18.453  prompt received agent_id=9a135f8c... text_len=96
+575871  2026-06-24T12:23:18.453  prompt accepted agent_id=9a135f8c...
+575873  2026-06-24T12:23:18.454  ERROR prompt run error:
+          invalid input: cannot change model policy while a prompt is running
+576335  2026-06-24T12:23:18.461  llm request start session_id=ce152fac...
+576349  2026-06-24T12:23:20.980  tool-results received call_b13f... status=success
+576360  2026-06-24T12:23:23.589  tool-results received call_5e41... status=success</div>
+    <p class="note"><span class="pill fail">结论</span> 这份 log 证明 HTTP benchmark 对同一 agent 连续发送两轮 prompt；第二轮纠错在第一轮仍 running 时被服务端拒绝，所以最终 history 只保留第一轮“王明”，没有进入“陈明”纠错。</p>
+  </section>
+</main>
+</body>
+</html>

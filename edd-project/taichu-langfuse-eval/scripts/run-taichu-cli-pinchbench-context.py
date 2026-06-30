@@ -173,10 +173,14 @@ def run_pinchbench_context(project_root: Path, cases_root: Path, args: argparse.
         out_dir / "command.json",
         {"command": command, "cwd": str(taichu_repo), "returncode": completed.returncode, "duration_ms": duration_ms},
     )
-    if completed.returncode != 0:
-        raise RuntimeError(f"pinchbench runner failed rc={completed.returncode}; stderr={(completed.stderr or '')[-2000:]}")
-
     runner_output_path = out_dir / "runner-output.json"
+    if completed.returncode != 0 and not runner_output_path.exists():
+        raise RuntimeError(f"pinchbench runner failed rc={completed.returncode}; stderr={(completed.stderr or '')[-2000:]}")
+    if completed.returncode != 0:
+        print(
+            f"[warn] pinchbench runner returned rc={completed.returncode}; using partial runner-output.json",
+            file=sys.stderr,
+        )
     runner_output = json.loads(runner_output_path.read_text(encoding="utf-8"))
     grouped = group_runner_sessions(runner_output)
     rows = []

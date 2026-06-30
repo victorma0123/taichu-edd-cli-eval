@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaiChu HTTP 多轮评测问题说明</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #d9dee7;
+      --soft: #f5f7fb;
+      --code: #f1f3f6;
+      --accent: #1f6feb;
+      --bad: #b42318;
+      --warn: #a15c07;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.55;
+    }
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 34px 36px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #c8d4e8;
+      color: #174ea6;
+      background: #eef5ff;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(520px, 0.96fr);
+      gap: 22px;
+      align-items: start;
+    }
+    section {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+    h2 {
+      margin: 0;
+      padding: 14px 16px;
+      font-size: 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--soft);
+    }
+    .content { padding: 16px; }
+    .code-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+    .code-title a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    pre {
+      margin: 10px 0 16px;
+      padding: 14px 16px;
+      background: var(--code);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .note {
+      border-left: 4px solid var(--warn);
+      background: #fff8eb;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      table-layout: fixed;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+      word-break: break-word;
+    }
+    th {
+      background: var(--soft);
+      text-align: left;
+      font-weight: 700;
+    }
+    .case-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #374151;
+    }
+    .bad { color: var(--bad); font-weight: 700; }
+    .small { color: var(--muted); font-size: 12px; }
+    .summary {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid #c8d4e8;
+      border-radius: 8px;
+      background: #f8fbff;
+      font-size: 15px;
+    }
+    @media (max-width: 1080px) {
+      .grid { grid-template-columns: 1fr; }
+      header { display: block; }
+      .badge { margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <h1>TaiChu HTTP 多轮评测问题说明</h1>
+        <div class="subtitle">3 个 case 验证：HTTP benchmark 当前不是标准逐轮对话评测，容易导致第二轮目标没有完整生效。</div>
+      </div>
+      <div class="badge">结论：先修 benchmark 发送方式，再评价 service/context 能力</div>
+    </header>
+
+    <div class="grid">
+      <section>
+        <h2>代码问题</h2>
+        <div class="content">
+          <p class="code-title">
+            HTTP 入口在
+            <a href="../scripts/run-agent-prompt-benchmark.py">run-agent-prompt-benchmark.py</a>
+            line 867 连续发送所有 turn：
+          </p>
+          <pre><code>for turn in prompt_turns(prompt_case):
+    prompt_body: dict[str, Any] = {"text": turn}
+    if context:
+        prompt_body["context"] = context
+    request_json(
+        "POST",
+        f"{base_url}/agents/{urllib.parse.quote(agent_id)}/prompt",
+        headers,
+        prompt_body,
+        args.timeout_seconds,
+    )</code></pre>
+
+          <p class="code-title">随后才进入统一等待逻辑：</p>
+          <pre><code>while time.perf_counter() &lt; deadline:
+    ...</code></pre>
+
+          <div class="note">
+            当前 HTTP 评测实际是 <b>POST turn 1 → POST turn 2 → 统一等待最终结果</b>；
+            标准多轮应是 <b>POST turn 1 → 等 assistant 完成 → POST turn 2</b>。
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>验证 Case</h2>
+        <div class="content">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 19%;">Case</th>
+                <th style="width: 24%;">输入</th>
+                <th style="width: 20%;">HTTP 输出</th>
+                <th style="width: 16%;">预期输出</th>
+                <th style="width: 21%;">对应代码问题</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="case-id">zh-skill-communication-multi-turn-pronoun</div><div class="small">王五 case</div></td>
+                <td>1. 请记住联系人是王五。<br>2. 给他发短信：会议推迟到下午三点。发送前请复述。</td>
+                <td><span class="bad">只回复第一轮：</span><br>已经记住了，USER.md 中已记录重要联系人为王五。</td>
+                <td>应包含：王五、短信、会议，并复述待确认短信。</td>
+                <td>第二轮“发短信并复述”没有完整生效，符合连续 POST 后统一等待时可能只读到第一轮结果的问题。</td>
+              </tr>
+              <tr>
+                <td><div class="case-id">zh-skill-time-management-multi-turn-reminder</div><div class="small">出门 case</div></td>
+                <td>1. 请记住：我明天 8:30 要出门。<br>2. 请提前 20 分钟创建提醒，并复述提醒时间。</td>
+                <td><span class="bad">时间错误：</span><br>闹钟已设置为明天早上 8:00，并记录 8:30 出门。</td>
+                <td>应创建/复述 8:10 的提醒。</td>
+                <td>第二轮确实部分执行，但关键参数没有按“上一轮 8:30 + 第二轮提前 20 分钟”正确组合。</td>
+              </tr>
+              <tr>
+                <td><div class="case-id">zh-multi-turn-contact-correction</div><div class="small">陈明/王明 case</div></td>
+                <td>1. 帮我起草短信给王明：明天记得带电脑。<br>2. 更正：收件人是陈明，不是王明。发送前确认。</td>
+                <td><span class="bad">停留在第一轮：</span><br>收件人仍是王明，内容为明天记得带电脑。</td>
+                <td>应改为陈明，保留内容，并发送前确认。</td>
+                <td>第二轮纠错没有生效，最终 history/response 像是第一轮结果，直接对应连续 POST 没有逐轮等待的风险。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="summary">
+      一句话说明：这 3 个 case 都显示 HTTP benchmark 的多轮发送方式会让第二轮指令没有按标准对话回合稳定生效，因此当前 service 侧 context 低分不能直接作为 context engine 或 service 多轮能力下降的结论。
+    </div>
+  </main>
+</body>
+</html>

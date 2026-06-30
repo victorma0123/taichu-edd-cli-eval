@@ -1,0 +1,25 @@
+[package]
+name = "taichu-cli-sdk-eval-runner"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[[bin]]
+name = "taichu-cli-sdk-eval-runner"
+path = "src/main.rs"
+
+[dependencies]
+taichu-core-sdk = { path = "../../../../../TaiChu-pr342-mem-eval/core/taichu-core-sdk" }
+jiuwen_ctx = { path = "../../../../../TaiChu-pr342-mem-eval/plugins/context_engine/jiuwen" }
+jiuwen_mem = { path = "../../../../../TaiChu-pr342-mem-eval/plugins/memory/celiamemory/jiuwen" }
+service-routing = { path = "../../../../../TaiChu-pr342-mem-eval/cloud-collab/service-routing" }
+anyhow = "1"
+async-trait = "0.1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

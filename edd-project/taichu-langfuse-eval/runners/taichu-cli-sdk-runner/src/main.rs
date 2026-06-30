@@ -133,7 +133,15 @@ struct TurnOutput {
     query: String,
     answer: String,
     run_finished: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    error: Option<String>,
     duration_ms: u128,
+}
+
+struct PromptRunOutput {
+    answer: String,
+    run_finished: bool,
+    error: Option<String>,
 }
 
 #[tokio::main]
@@ -203,17 +211,26 @@ async fn main() -> Result<()> {
             if let Ok(mut cases) = prompt_cases.write() {
                 cases.insert(handle.session_id().to_string(), turn.prompt_case.clone());
             }
-            let answer = run_prompt(&handle, turn.content.clone()).await?;
+            let prompt_output = run_prompt(&handle, turn.content.clone()).await;
+            let run_finished = prompt_output.run_finished;
             session_output.turns.push(TurnOutput {
                 kind: turn.kind,
                 episode_index: turn.episode_index,
                 source_session: turn.source_session,
                 qa_index: turn.qa_index,
                 query: turn.content,
-                answer,
-                run_finished: true,
+                answer: prompt_output.answer,
+                run_finished,
+                error: prompt_output.error,
                 duration_ms: turn_started.elapsed().as_millis(),
             });
+            if !run_finished {
+                eprintln!(
+                    "taichu-cli-sdk-eval warning: turn did not finish; label={} session_id={}",
+                    session_output.label, session_output.session_id
+                );
+                break;
+            }
         }
         if let Some(path) = handle.interaction_log_path() {
             let target = args
@@ -236,24 +253,48 @@ async fn main() -> Result<()> {
         output.sessions.push(session_output);
     }
 
-    let output_path = args.out_dir.join("runner-output.json");
-    fs::write(&output_path, serde_json::to_string_pretty(&output)? + "\n")?;
+    write_runner_output(&args.out_dir, &output)?;
     runtime.shutdown().await?;
     Ok(())
 }
 
-async fn run_prompt(handle: &taichu_core_sdk::SessionHandle, content: String) -> Result<String> {
+fn write_runner_output(out_dir: &Path, output: &RunnerOutput) -> Result<()> {
+    let output_path = out_dir.join("runner-output.json");
+    fs::write(&output_path, serde_json::to_string_pretty(output)? + "\n")?;
+    Ok(())
+}
+
+async fn run_prompt(handle: &taichu_core_sdk::SessionHandle, content: String) -> PromptRunOutput {
     let mut events = handle.subscribe_events();
-    let run = handle
+    let run = match handle
         .prompt(PromptInput {
             content,
             ..PromptInput::default()
         })
-        .await?;
+        .await
+    {
+        Ok(run) => run,
+        Err(error) => {
+            return PromptRunOutput {
+                answer: String::new(),
+                run_finished: false,
+                error: Some(format!("prompt start failed: {error}")),
+            };
+        }
+    };
     let run_id = run.run_id.clone();
     let mut answer = String::new();
     loop {
-        let event = events.recv().await?;
+        let event = match events.recv().await {
+            Ok(event) => event,
+            Err(error) => {
+                return PromptRunOutput {
+                    answer: answer.trim().to_string(),
+                    run_finished: false,
+                    error: Some(format!("event receive failed: {error}")),
+                };
+            }
+        };
         if event.run_id() != Some(run_id.as_str()) {
             continue;
         }
@@ -264,13 +305,25 @@ async fn run_prompt(handle: &taichu_core_sdk::SessionHandle, content: String) ->
             }
             SessionEvent::PromptCompleted { .. } => {
                 println!();
-                return Ok(answer.trim().to_string());
+                return PromptRunOutput {
+                    answer: answer.trim().to_string(),
+                    run_finished: true,
+                    error: None,
+                };
             }
             SessionEvent::PromptFailed { error, .. } => {
-                anyhow::bail!("prompt failed: {error}");
+                return PromptRunOutput {
+                    answer: answer.trim().to_string(),
+                    run_finished: false,
+                    error: Some(format!("prompt failed: {error}")),
+                };
             }
             SessionEvent::PromptAborted { .. } => {
-                anyhow::bail!("prompt aborted");
+                return PromptRunOutput {
+                    answer: answer.trim().to_string(),
+                    run_finished: false,
+                    error: Some("prompt aborted".to_string()),
+                };
             }
             _ => {}
         }

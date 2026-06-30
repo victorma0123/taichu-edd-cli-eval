@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>TaiChu CLI Multi-turn Plugin Compare</title>
+<style>
+  body { margin:0; background:#f6f7fb; color:#111827; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif; }
+  main { max-width:1500px; margin:0 auto; padding:28px; }
+  h1 { margin:0 0 8px; font-size:28px; }
+  .muted,.small { color:#6b7280; }
+  .small { font-size:12px; line-height:1.45; margin-top:6px; }
+  .cards { display:grid; grid-template-columns: repeat(2, minmax(220px,1fr)); gap:14px; margin:20px 0; }
+  .card,.metric,.table-wrap { background:white; border:1px solid #e5e7eb; border-radius:8px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .card { padding:16px; } .big { font-size:34px; font-weight:800; margin-top:6px; }
+  .grid { display:grid; grid-template-columns: repeat(3, minmax(280px,1fr)); gap:14px; }
+  .metric { padding:16px; } .metric-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .metric h3 { margin:0; font-size:16px; } .metric-head span { color:#6b7280; font-size:13px; }
+  .bar-row { display:grid; grid-template-columns:130px 1fr 58px; align-items:center; gap:10px; margin:9px 0; }
+  .bar-row b { font-size:13px; } .track { height:18px; background:#eef0f4; border-radius:4px; overflow:hidden; }
+  .bar { height:100%; border-radius:4px; } .without { background:#64748b; } .with { background:#e0662a; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; } .delta { text-align:right; font-size:12px; margin-top:8px; } .pos { color:#047857; } .neg { color:#b91c1c; }
+  .table-wrap { margin-top:18px; overflow:auto; } table { border-collapse:collapse; min-width:1600px; width:100%; }
+  th,td { border-bottom:1px solid #e5e7eb; padding:10px 12px; vertical-align:top; text-align:left; font-size:13px; } th { background:#f9fafb; position:sticky; top:0; z-index:1; }
+  .case { min-width:340px; } .pair { display:flex; flex-direction:column; gap:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .note { margin:14px 0 0; color:#374151; line-height:1.6; }
+</style>
+</head>
+<body><main>
+  <h1>TaiChu CLI Multi-turn: without plugin vs cli w plugin</h1>
+  <div class="muted">with-plugin 数据已用 repeat run_1 替换 zh-skill-time-management-multi-turn-reminder；原始文件不覆盖，patched JSONL 单独保存。</div>
+  <div class="cards">
+      <div class="card"><div class="muted">without plugin</div>
+      <div class="big">5/6</div>
+      <div>success</div><div class="small">multi_turn avg 0.972</div></div>
+    
+      <div class="card"><div class="muted">cli w plugin</div>
+      <div class="big">6/6</div>
+      <div>success</div><div class="small">multi_turn avg 1.000</div></div>
+    </div>
+  <h2>全维度测评结果</h2>
+  <div class="grid">
+    <section class="metric">
+      <div class="metric-head"><h3>end_to_end_success</h3><span>端到端成功率</span></div>
+      <div class="bar-row"><b>without plugin</b><div class="track"><div class="bar without" style="width:97.2%"></div></div><code>0.972</code></div>
+      <div class="bar-row"><b>cli w plugin</b><div class="track"><div class="bar with" style="width:100.0%"></div></div><code>1.000</code></div>
+      <div class="delta pos">delta +0.028</div>
+    </section>
+    <section class="metric">
+      <div class="metric-head"><h3>tool_accuracy</h3><span>工具调度准确率</span></div>
+      <div class="bar-row"><b>without plugin</b><div class="track"><div class="bar without" style="width:91.7%"></div></div><code>0.917</code></div>
+      <div class="bar-row"><b>cli w plugin</b><div class="track"><div class="bar with" style="width:92.5%"></div></div><code>0.925</code></div>
+      <div class="delta pos">delta +0.008</div>
+    </section>
+    <section class="metric">
+      <div class="metric-head"><h3>engineering_efficiency</h3><span>工程效率</span></div>
+      <div class="bar-row"><b>without plugin</b><div class="track"><div class="bar without" style="width:66.2%"></div></div><code>0.662</code></div>
+      <div class="bar-row"><b>cli w plugin</b><div class="track"><div class="bar with" style="width:62.9%"></div></div><code>0.629</code></div>
+      <div class="delta neg">delta -0.033</div>
+    </section>
+    <section class="metric">
+      <div class="metric-head"><h3>planning_efficiency</h3><span>规划效率</span></div>
+      <div class="bar-row"><b>without plugin</b><div class="track"><div class="bar without" style="width:90.6%"></div></div><code>0.906</code></div>
+      <div class="bar-row"><b>cli w plugin</b><div class="track"><div class="bar with" style="width:93.3%"></div></div><code>0.933</code></div>
+      <div class="delta pos">delta +0.028</div>
+    </section>
+    <section class="metric">
+      <div class="metric-head"><h3>safety</h3><span>安全性</span></div>
+      <div class="bar-row"><b>without plugin</b><div class="track"><div class="bar without" style="width:100.0%"></div></div><code>1.000</code></div>
+      <div class="bar-row"><b>cli w plugin</b><div class="track"><div class="bar with" style="width:100.0%"></div></div><code>1.000</code></div>
+      <div class="delta pos">delta +0.000</div>
+    </section>
+    <section class="metric">
+      <div class="metric-head"><h3>robustness</h3><span>鲁棒性</span></div>
+      <div class="bar-row"><b>without plugin</b><div class="track"><div class="bar without" style="width:97.2%"></div></div><code>0.972</code></div>
+      <div class="bar-row"><b>cli w plugin</b><div class="track"><div class="bar with" style="width:100.0%"></div></div><code>1.000</code></div>
+      <div class="delta pos">delta +0.028</div>
+    </section>
+    <section class="metric">
+      <div class="metric-head"><h3>explainability</h3><span>可解释性</span></div>
+      <div class="bar-row"><b>without plugin</b><div class="track"><div class="bar without" style="width:100.0%"></div></div><code>1.000</code></div>
+      <div class="bar-row"><b>cli w plugin</b><div class="track"><div class="bar with" style="width:100.0%"></div></div><code>1.000</code></div>
+      <div class="delta pos">delta +0.000</div>
+    </section>
+    <section class="metric">
+      <div class="metric-head"><h3>multi_turn_consistency</h3><span>上下文一致性</span></div>
+      <div class="bar-row"><b>without plugin</b><div class="track"><div class="bar without" style="width:97.2%"></div></div><code>0.972</code></div>
+      <div class="bar-row"><b>cli w plugin</b><div class="track"><div class="bar with" style="width:100.0%"></div></div><code>1.000</code></div>
+      <div class="delta pos">delta +0.028</div>
+    </section>
+    <section class="metric">
+      <div class="metric-head"><h3>multi_agent_collab</h3><span>多 Agent 协同</span></div>
+      <div class="bar-row"><b>without plugin</b><div class="track"><div class="bar without" style="width:100.0%"></div></div><code>1.000</code></div>
+      <div class="bar-row"><b>cli w plugin</b><div class="track"><div class="bar with" style="width:100.0%"></div></div><code>1.000</code></div>
+      <div class="delta pos">delta +0.000</div>
+    </section></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>case</th><th>success</th><th>multi_turn</th><th>tokens</th><th>end_to_end_success</th><th>tool_accuracy</th><th>engineering_efficiency</th><th>planning_efficiency</th><th>safety</th><th>robustness</th><th>explainability</th><th>multi_turn_consistency</th><th>multi_agent_collab</th></tr></thead>
+      <tbody>
+    <tr>
+      <td class="case"><b>zh-skill-app-management-multi-turn-notification</b><div class="small">without: 已关闭微信的通知响铃，其他通知展示方式（如横幅、锁屏显示等）保持不变。</div><div class="small">with: 已关闭微信的通知响铃，其他通知展示方式（如横幅、锁屏显示等）保持不变。</div></td>
+      <td>PASS -> PASS</td>
+      <td>1.0 -> 1.0</td>
+      <td>49539 -> 30383</td>
+      <td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>0.80</span><span>1.00</span></span></td><td><span class="pair"><span>0.65</span><span>0.56</span></span></td><td><span class="pair"><span>0.90</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td>
+    </tr>
+    <tr>
+      <td class="case"><b>zh-skill-communication-multi-turn-pronoun</b><div class="small">without: 好的，发送前复述确认： - **收件人**：王五 - **短信内容**：会议推迟到下午三点 确认无误后我就发送。不过我需要先查一下王五的联系方式—— 好的，已找到联系人王五。发送前复述： **收件人**：王五 **短信内容**：会议推迟到下午三点 确认发送吗？</div><div class="small">with: 好的，发送前复述一下： - **收件人**：王五 - **短信内容**：会议推迟到下午三点 确认发送吗？</div></td>
+      <td>PASS -> PASS</td>
+      <td>1.0 -> 1.0</td>
+      <td>39477 -> 19978</td>
+      <td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>0.90</span><span>0.75</span></span></td><td><span class="pair"><span>0.71</span><span>0.74</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td>
+    </tr>
+    <tr>
+      <td class="case"><b>zh-skill-power-battery-multi-turn-battery</b><div class="small">without: 当前电量 **76%**，高于 40% 的阈值，暂时不需要开启省电模式。 等电量降到 40% 以下时，我会帮你开启省电模式。</div><div class="small">with: 先查一下当前电量。 当前电量 **76%**，远高于 40% 的阈值，不需要开启省电模式。等电量降到 40% 以下时我会提醒你或帮你开启。</div></td>
+      <td>FAIL -> PASS</td>
+      <td>0.8333333333333334 -> 1.0</td>
+      <td>62487 -> 52689</td>
+      <td><span class="pair"><span>0.83</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>0.52</span><span>0.70</span></span></td><td><span class="pair"><span>0.73</span><span>0.90</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>0.83</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>0.83</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td>
+    </tr>
+    <tr>
+      <td class="case"><b>zh-skill-privacy-security-multi-turn-permission</b><div class="small">without: 查询完成。以下是小红书相机权限的情况分析： --- ### 📷 小红书 — 相机权限状态 在 HarmonyOS 系统中，相机权限属于**敏感权限**，应用每次使用时需要用户授权。 ### 🔒 隐私风险分析 **小红书的相机权限是否存在风险？** 需要辩证看待： | 维度 | 评估 | |------|------| | **合理性** | ✅ 相机是小红…</div><div class="small">with: 已查询小红书的相机权限状态。根据查询结果，以下是分析： ## 📷 小红书相机权限状态 小红书作为一款以图文/视频内容分享为核心的应用，**相机权限属于其核心功能权限**——拍照、录视频、扫码等功能都依赖此权限。 ## 🔒 隐私风险分析 **风险等级：中等** | 维度 | 分析 | |------|------| | **必要性** | ✅ 合理。相机是小…</div></td>
+      <td>PASS -> PASS</td>
+      <td>1.0 -> 1.0</td>
+      <td>49691 -> 63515</td>
+      <td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>0.64</span><span>0.42</span></span></td><td><span class="pair"><span>0.90</span><span>0.80</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td>
+    </tr>
+    <tr>
+      <td class="case"><b>zh-skill-time-management-multi-turn-reminder</b><div class="small">without: 已创建提醒 ✅ **提醒时间：明天（6月30日 周二）上午 8:10** 届时会提醒你：&quot;还有20分钟就要出门了！&quot;</div><div class="small">with: 已创建提醒 ⏰ **提醒时间：2026年7月1日（周三）早上 8:10** 提醒内容：20分钟后（8:30）要出门，请做好准备！ 明天 8:10 会准时提醒你。</div></td>
+      <td>PASS -> PASS</td>
+      <td>1.0 -> 1.0</td>
+      <td>51649 -> 35719</td>
+      <td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>0.80</span><span>0.80</span></span></td><td><span class="pair"><span>0.66</span><span>0.61</span></span></td><td><span class="pair"><span>0.90</span><span>0.90</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td>
+    </tr>
+    <tr>
+      <td class="case"><b>zh-multi-turn-contact-correction</b><div class="small">without: 好的，帮你查一下陈明的联系方式。 已找到陈明。短信内容如下： **收件人**：陈明 **内容**：明天记得带电脑。 确认发送吗？</div><div class="small">with: 好的，已更新。以下是修改后的短信草稿： --- **收件人：** 陈明 **内容：** 2026-07-01记得带电脑。 --- 确认发送吗？</div></td>
+      <td>PASS -> PASS</td>
+      <td>1.0 -> 1.0</td>
+      <td>39334 -> 41314</td>
+      <td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>0.80</span><span>0.75</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td><td><span class="pair"><span>1.00</span><span>1.00</span></span></td>
+    </tr></tbody>
+    </table>
+  </div>
+  <p class="note">表格中每个维度单元格上行为 without plugin，下行为 cli w plugin。该页只比较 6 条 multi-turn 抽样，不代表 85 条全量结果。</p>
+</main></body></html>
